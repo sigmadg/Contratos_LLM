@@ -1,0 +1,3 @@
+{"prompt": "Quiero una API para abonos de cobranza en socios comerciales", "completion": "swagger: \"2.0\"\ninfo:\n  title: API Abonos Cobranza\n  description: API que gestiona abonos en cobranza de socios comerciales...\n..."}
+{"prompt": "Necesito una API para listas negras de identidad digital en cliente360", "completion": "swagger: \"2.0\"\ninfo:\n  title: API Listas Negras\n  description: API que verifica listas negras y antifraude en cliente360...\n..."}
+{"prompt": "Quiero una API de seguridad para cobranza de socios comerciales", "completion": "swagger: \"2.0\"\ninfo:\n  title: API Seguridad Cobranza\n  description: API encargada de la autenticación y seguridad de socios comerciales...\n..."}

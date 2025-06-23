@@ -1,0 +1,3228 @@
+  swagger: "2.0"
+
+  info:
+    version: "1.0"
+    title: API Gestion Clientes
+    description: |-
+      API Gestión Clientes diseñada para administrar la información de los clientes en el sistema BEA. Esta API permite realizar operaciones CRUD (Crear, Leer, Actualizar) sobre los datos de los clientes. Los usuarios pueden agregar nuevos clientes, consultar la información de clientes específicos, actualizar detalles de clientes existentes y buscar clientes con criterios específicos.
+  host: dev-api.bancoazteca.com.mx:8080
+  basePath: /sistemas-lam/gtm/captacion/bea/apertura-cuentas/gestion-clientes/v1
+  schemes:
+    - https
+  produces:
+    - application/json
+  securityDefinitions:
+    Bearer:
+      description: |-
+        Para acceder a la API se debe pasar un token válido en todas las
+        consultas. La siguiente sintaxis se debe utilizar en el encabezado
+        'Authorization' :
+          Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+      type: apiKey
+      name: Authorization
+      in: header
+  security:
+    - Bearer: []
+  paths:
+    /clientes:
+      post:
+        description: |-
+          Recurso que permite dar de alta un nuevo cliente en el sistema onboarding.
+        summary: Recurso que permite dar de alta un nuevo cliente en el sistema onboarding.
+        tags:
+          - Clientes
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para la alta de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesPost"
+        responses:
+          201:
+            description: Elemento creado.
+            schema:
+              $ref: "#/definitions/responseClientesPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+      
+      
+      put:
+        description: |-
+          Recurso que permite actualizar la información de un cliente existente en el sistema onboarding.
+        summary: Recurso que permite actualizar la información de un cliente existente.
+        tags:
+          - Clientes
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para actualizar un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesPut"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseSinResultado"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/busquedas:
+      post:
+        description: |-
+          Recurso que permite la busqueda de clientes en el sistema onboarding. Devuelve una lista de clientes que coinciden con los parámetros de búsqueda proporcionados.
+        summary: Recurso que permite la busqueda de clientes en el sistema onboarding.
+        tags:
+          - Clientes
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para consultar clientes.
+            schema:
+              $ref: "#/definitions/requestClientesBusqueda"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseClientesBusquedas"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "clientes": [
+                      {
+                        "usuario": "XA1",
+                        "cliente": {
+                          "idEstatus": 1,
+                          "estatus": "Rechazado",
+                          "sucursal": "3579",
+                          "nombre": "Sabritas S de RL de CV",
+                          "numeroFiscal": "03550100218885",
+                          "actividadEconomica": "Generacion de Energia",
+                          "tipoEntidad": "Entidad lucrativa",
+                          "tipoSociedad": "Sociedad Civil",
+                          "otroTipoSociedad": "Clubes Sociales",
+                          "nacionalidad": "ARGENTINO",
+                          "diasEnProceso": 3,
+                          "cantidadRevisiones": 3,
+                          "fechaHoraCreacion": "16-07-2024 13:22:00"
+                        }
+                      }
+                    ],
+                    "paginacion": {
+                      "totalPaginas": 200,
+                      "totalRegistrosPorPagina": 15,
+                      "totalRegistros": 3000,
+                      "pagina": 1
+                    }
+                  }
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/numero-fiscal/busquedas:
+      post:
+        description: |-
+          Recurso que permite la busqueda de cliente filtrado por numero fiscal en el sistema onboarding.
+        summary: Recurso que permite la busqueda de cliente filtrado por numero fiscal en el sistema onboarding.
+        tags:
+          - Clientes
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para consulta un cliente por numero fiscal.
+            schema:
+              $ref: "#/definitions/requestClientesBusquedaNIT"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseClientesNIT"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "usuario": "XA1",
+                    "cliente": {
+                      "idEstatus": 1,
+                      "idTipoEntidad": 1,
+                      "idTipoSociedad": 1,
+                      "idNacionalidad": 1,
+                      "otroTipoSociedad": "Clubes Sociales",
+                      "actividadEconomica": "Generacion de Energia",
+                      "sucursal": "3579",
+                      "clienteAlnova": "03478782",
+                      "nombre": "Sabritas S de RL de CV",
+                      "nombreComercial": "Sabritas",
+                      "diasEnProceso": 3,
+                      "cantidadRevisiones": 3,
+                      "proveedorEstado": false,
+                      "entidadFormacion": true,
+                      "fechaConstitucion": "09-07-1998",
+                      "fechaHoraCreacion": "16-07-2024 13:22:00",
+                      "fechaHoraActualizacion": "17-07-2024 13:22:00",
+                      "bolsaValores": {
+                        "cotiza": true,
+                        "nombre": "NASDAQ",
+                        "simboloBursatil": "AAPL"
+                      }
+                    }
+                  }
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/direcciones:
+      post:
+        description: |-
+          Recurso que permite dar de alta la informacion de direcciones de un cliente en el sistema onboarding.
+        summary: Recurso que permite dar de alta la informacion de direcciones de un cliente en el sistema onboarding.
+        tags:
+          - Direcciones
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para la alta de informacion de direcciones de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesDirecciones"
+        responses:
+          201:
+            description: Elemento creado.
+            schema:
+              $ref: "#/definitions/responseSinResultado"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+      put:
+        description: |-
+          Recurso que permite actualizar informacion de direcciones de un cliente en el sistema onboarding.
+        summary: Recurso que permite actualizar informacion de direcciones de un cliente en el sistema onboarding.
+        tags:
+          - Direcciones
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para actualizar la informacion de direcciones de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesDirecciones"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseSinResultado"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+      delete:
+        description: |-
+          Recurso que permite eliminar direcciones de un cliente en el sistema onboarding.
+        summary: Recurso que permite eliminar direcciones de un cliente en el sistema onboarding.
+        tags:
+          - Direcciones
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para eliminar informacion de direccion de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesDireccionIdDelete"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseSinResultado"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/direcciones/busquedas:
+      post:
+        description: |-
+          Recurso que permite consultar la información de direcciones de un cliente específico utilizando su numero fiscal.
+        summary: Recurso que permite consultar la información de direcciones de un cliente específico utilizando su numero fiscal.
+        tags:
+          - Direcciones
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para consulta la informacion de direcciones de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesBusquedaNIT"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseClientesDireccionesId"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "usuario": "XA1",
+                    "direcciones": [
+                      {
+                        "id": 1,
+                        "idTipo": 1,
+                        "idZona": 2,
+                        "pais": "Guatemala",
+                        "departamento": "COLON",
+                        "municipio": "CHOLOMA",
+                        "colonia": "BANDERAS",
+                        "calle": "Los girasoles 2da sur",
+                        "numeroInterior": "2A335F",
+                        "numeroExterior": "BD752",
+                        "codigoPostal": "34523"
+                      }
+                    ]
+                  }
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/contactos:
+      post:
+        description: |-
+          Recurso que permite agregar informacion de contacto para un cliente específico en el sistema onboarding.
+        summary: Recurso que permite agregar informacion de contacto para un cliente.
+        tags:
+          - Contactos
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para la alta de informacion de contacto de un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesContactos"
+        responses:
+          201:
+            description: Elemento creado.
+            schema:
+              $ref: "#/definitions/responseContactoPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "clienteAlnova": "03478782"
+                  }
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+      put:
+        description: |-
+          Recurso que permite actualizar informacion de contacto para un cliente específico en el sistema onboarding.
+        summary: Recurso que permite actualizar informacion de contacto para un cliente.
+        tags:
+          - Contactos
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para actualizar un cliente.
+            schema:
+              $ref: "#/definitions/requestClientesContactos"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseSinResultado"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/contactos/busquedas:
+      post:
+        description: |-
+          Recurso que permite consultar la información de contacto de un cliente específico utilizando su numero fiscal.
+        summary: Recurso que permite consultar la información de contacto de un cliente específico utilizando su numero fiscal.
+        tags:
+          - Contactos
+        consumes:
+          - application/json
+        produces:
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: header
+            name: x-id-sucursal
+            description: |-
+              Identificador de la sucursal.
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 3579
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para consulta un cliente por numero fiscal.
+            schema:
+              $ref: "#/definitions/requestClientesBusquedaNIT"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseClientesContactosId"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "usuario": "XA1",
+                    "cliente": {
+                      "numeroTelefono": "+502 5555555555",
+                      "numeroCelular": "+502 6666666666",
+                      "correoElectronico": "ejemplo@mail.com",
+                      "fax": "+502 7777777777",
+                      "sitioWeb": "www.sitio.com"
+                    }
+                  }
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+        security:
+          - Bearer: []
+    /clientes/escrituras/busquedas:  
+      post: 
+        description: Recurso que realiza la consulta de la escritura del cliente moral. 
+        summary: Consulta de la escritura del cliente moral.
+        tags:
+        - Escrituras
+        consumes: 
+        - application/json
+        produces:
+        - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información necesaria para la consulta de la escritura pública del cliente moral.
+            schema:
+              $ref: "#/definitions/requestEscriturasBusquedasPost"
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: '#/definitions/responseEscriturasBusquedasPost'
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "usuario": "XA1",
+                    "escritura": {
+                      "clave": "A03478782FB",
+                      "notarioAutorizante": "Francisco Ramon Asencio Dubon",
+                      "fechaRegistro": "09-07-2009",
+                      "fechaHoraCreacion": "16-07-2024 13:22:00",
+                      "fechaHoraActualizacion": "17-07-2024 13:22:00"
+                    }
+                  }
+                }
+
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+
+          404:
+            description: Información no Encontrada
+            schema:
+              $ref: '#/definitions/error404'
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+    /clientes/escrituras-versiones/busquedas: 
+      post: 
+        description: |-
+          Recurso que permite consultar las nuevas versiones de la escritura pública del cliente moral. 
+        summary: Recurso que permite consultar las nuevas versiones de la escritura pública del cliente moral. 
+        tags: 
+          - Versiones
+        consumes: 
+          - application/json
+        produces: 
+          - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para consultar las versiones de la escritura pública del cliente moral.
+            schema:
+              $ref: '#/definitions/escrituraConsultaRequest'
+        responses:
+          200:
+            description:  Ok.
+            schema:
+              $ref: "#/definitions/escriturasResponseConsulta"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "versiones": [
+                      {
+                        "usuario": "XA1",
+                        "version": {
+                          "id": 1,
+                          "idTipoModificacion": 2,
+                          "clave": "A03478782FB",
+                          "notarioAutorizante": "Francisco Ramon Asencio Dubon",
+                          "fechaRegistro": "09-07-2009",
+                          "fechaHoraCreacion": "16-07-2024 13:22:00",
+                          "fechaHoraActualizacion": "17-07-2024 13:22:00"
+                        }
+                      }
+                    ],
+                    "paginacion": {
+                      "totalPaginas": 2,
+                      "totalRegistrosPorPagina": 15,
+                      "totalRegistros": 29,
+                      "pagina": 1
+                    }
+                  }
+                }
+
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+
+        security:
+          - Bearer: []
+    /clientes/patentes/busquedas: 
+      post: 
+        description: Recurso que consulta de la patente del cliente empresarial.
+        summary: Consulta la patente del cliente empresarial.
+        tags: 
+        - Patentes
+        consumes:
+        - application/json
+        produces:
+        - application/json
+        parameters:
+          - in: header
+            name: x-id-acceso
+            description: |-
+              Identificador de acceso a consultar
+              `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: string
+            default: "202406232439576fd108c10Z05NOG"
+          - in: header
+            name: x-id-plataforma
+            description: |-
+              Identificador de la plataforma desde la cual se origina la solicitud
+              33: Banca Empresarial Azteca
+              `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+            required: true
+            type: integer
+            default: 33
+          - in: body
+            name: body
+            required: true
+            description: |-
+              Información de entrada para la alta de un accionista.
+            schema:
+              $ref: '#/definitions/requestPatentesBusquedasPost'
+        responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responsePatentesBusquedasPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "patentes": [
+                      {
+                        "usuario": "XA1",
+                        "patente": {
+                          "id": 1,
+                          "numeroRegistro": "77006",
+                          "folio": 667,
+                          "libro": 170,
+                          "fechaRegistro": "16-07-2024",
+                          "fechaHoraCreacion": "16-07-2024 13:22:00",
+                          "fechaHoraActualizacion": "17-07-2024 13:22:00"
+                        }
+                      }
+                    ],
+                    "paginacion": {
+                      "totalPaginas": 200,
+                      "totalRegistrosPorPagina": 15,
+                      "totalRegistros": 3000,
+                      "pagina": 1
+                    }
+                  }
+                }
+
+
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+
+        security:
+          - Bearer: []
+
+  
+  definitions:
+
+
+    requestClientesDireccionIdDelete:
+      type: object
+      description: Objeto para eliminar informacion de direccion de un cliente en el proceso BEA onboarding.
+      required:
+        - id
+        - usuario
+        - numeroFiscal
+      properties:
+        id:
+          type: integer
+          description: |-
+            Identificador de la direccion del cliente.
+          example: 1
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"
+        numeroFiscal:
+          type: string
+          description: |-
+            Número de Identificacion Tributaria (NIT).
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+
+
+    requestClientesBusquedaNIT:
+      type: object
+      description: Objeto filtro para consultar clientes en el proceso BEA onboarding
+      required:
+        - numeroFiscal
+      properties:
+        numeroFiscal:
+          type: string
+          description: |-
+            Número de Identificacion Tributaria (NIT).
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+
+
+    requestClientesBusqueda:
+      type: object
+      description: Objeto filtro para consultar nuevos clientes en el proceso BEA onboarding
+      required:
+        - numeroPagina
+        - registrosPagina
+      properties:
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"
+        fechaInicio:
+          type: string
+          description: |-
+            Fecha de inicio de la consulta, Formato: dd-mm-yyyy
+          example: "04-06-2024"
+        fechaFin:
+          type: string
+          description: |-
+            Fecha de fin de la consulta, Formato: dd-mm-yyyy
+          example: "04-06-2024"
+        nombre:
+          type: string
+          description: |-
+            Nombre del Cliente.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: Sabritas   
+        numeroFiscal:
+          type: string
+          description: |-
+            Número de Identificación Tributaria (NIT).  
+            Este campo permite realizar búsquedas con coincidencia parcial, es decir, no es necesario ingresar el número completo para obtener resultados relevantes.  
+            La búsqueda se ejecutará con una condición tipo "LIKE" en la base de datos, permitiendo encontrar coincidencias que contengan el valor ingresado en cualquier posición dentro del campo.  
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"  
+        numeroPagina:
+          type: integer
+          description: Número de pagina solicitado
+          example: 1
+        registrosPagina:
+          type: integer
+          description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+          example: 15
+
+
+    responseClientesDireccionesId:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - usuario
+            - direcciones
+          properties:
+            usuario:
+              type: string
+              description: |-
+                Usuario que registra el cliente moral, para fines de bitacora.
+                `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "XA1"
+            direcciones:
+              type: array
+              description: Arreglo que contiene una lista con las direcciones del cliente.
+              items:
+                type: object
+                required:
+                - id
+                - idTipo
+                - idZona
+                - pais
+                - departamento
+                - municipio
+                - colonia
+                - calle
+                - numeroExterior
+                - codigoPostal
+                description: Objeto que contiene campos con relación a la dirección del cliente.
+                properties:
+                  id:
+                    type: integer
+                    description: |-
+                      Identificador de la direccion del cliente.
+                    example: 1
+                  idTipo:
+                    type: integer
+                    description: |-
+                      Identificador del tipo de direccion que se registra.
+                      1: Principal
+                      2: Secundario
+                      3: Coorporativo
+                    example: 1
+                  idZona:
+                    type: integer
+                    description: |-
+                      Identificador de la zona donde se encuentra la direccion.
+                    example: 2
+                  pais:
+                    type: string
+                    description: |-
+                      País de la direccion.
+                    example: "Guatemala"
+                  departamento:
+                    type: string
+                    description: |-
+                      Departamento (estado o provincia) de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "COLON"
+                  municipio:
+                    type: string
+                    description: |-
+                      Municipio (ciudad o localidad) de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "CHOLOMA"
+                  colonia:
+                    type: string
+                    description: |-
+                      Colonia o barrio de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "BANDERAS"
+                  calle:
+                    type: string
+                    description: |-
+                      Nombre de la calle de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "Los girasoles 2da sur"
+                  numeroInterior:
+                    type: string
+                    description: |-
+                      Número interior de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "2A335F"
+                  numeroExterior:
+                    type: string
+                    description: |-
+                      Número exterior de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "BD752"
+                  codigoPostal:
+                    type: string
+                    description: |-
+                      Código postal de la direccion.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "34523"
+                    
+
+    responseClientesContactosId:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          description: Objeto que contiene campos relacionados con datos de contacto del cliente.
+          required:
+          - usuario
+          - cliente
+          properties:
+            usuario:
+              type: string
+              description: |-
+                Usuario que registra el cliente moral, para fines de bitacora.
+                `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "XA1"
+            cliente:
+              type: object
+              required:
+                - usuario
+                - numeroTelefono
+                - correoElectronico
+              properties:
+                numeroTelefono:
+                  type: string
+                  description: |-
+                    Número de telefono del cliente
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "+502 5555555555"
+                numeroCelular:
+                  type: string
+                  description: |-
+                    Número de celular del cliente o segundo número
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "+502 6666666666"
+                correoElectronico:
+                  type: string
+                  description: |-
+                    Correo electronico del cliente
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "ejemplo@mail.com" 
+                fax:
+                  type: string
+                  description: |-
+                    Número de fax del cliente.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "+502 7777777777"
+                sitioWeb:
+                  type: string
+                  description: |-
+                    Sitio web del cliente.
+                  example: "www.sitio.com"
+
+    responseClientesNIT:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - usuario
+            - cliente
+          properties: 
+            usuario:
+              type: string
+              description: |-
+                Usuario que registra el cliente moral, para fines de bitacora.
+                `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "XA1"            
+            cliente:
+              type: object
+              required:
+                - idEstatus
+                - usuario
+                - sucursal
+                - actividadEconomica
+                - tipoEntidad
+                - nacionalidad
+                - nombre
+                - proveedorEstado    
+                - fechaHoraCreacion  
+                - entidadFormacion
+                - diasEnProceso
+                - fechaConstitucion
+                - cantidadRevisiones
+                - bolsaValores
+              properties:
+                idEstatus:
+                  type: integer
+                  description: |-
+                    Identificador que contiene el estatus del Cliente.
+                    1: En proceso
+                    2: Rechazado
+                    3: Reproceso
+                    4: Autorizado/Aceptada
+                  example: 1
+                idTipoEntidad:
+                  type: integer
+                  description: |-
+                    Identificador del tipo de entidad.         
+                  example: 1
+                idTipoSociedad:
+                  type: integer
+                  description: |-
+                    Identificador del tipo de sociedad.         
+                  example: 1
+                idNacionalidad:
+                  type: integer
+                  description: |-
+                    Identificador de la nacionalidad de la empresa o persona moral (juridica).
+                  example: 1
+                otroTipoSociedad:
+                  type: string
+                  description: |-
+                    Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+                  example: "Clubes Sociales"
+                actividadEconomica:
+                  type: string
+                  description: |-
+                    Descripción de la actividad económica principal del cliente.
+                  example: "Generacion de Energia" 
+                sucursal: 
+                  type: string
+                  description: |-
+                    Parámetro que índica la sucursal, es decir, la sucursal origen del cliente empresarial.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "3579"
+                clienteAlnova:
+                    type: string
+                    description: |-
+                      Identificador alnova (Bancario) asignado al cliente.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "03478782"    
+                nombre:
+                  type: string
+                  description: |-
+                    Valor que corresponde al nombre o razon social del cliente.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "Sabritas S de RL de CV"
+                nombreComercial:
+                  type: string
+                  description: |-
+                    Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+                  example: "Sabritas"                
+                diasEnProceso: 
+                  type: integer
+                  description: Parámetro que índica la cantidad de días que le toma a cada área correspondiente validar al cliente en proceso. 
+                  example: 3 
+                cantidadRevisiones: 
+                  type: integer
+                  description: Parámetro que índica cuántas veces se ha evaluado la información del cliente por diferentes servicios. 
+                  example: 3    
+                proveedorEstado:
+                  type: boolean
+                  description: Campo que indica si el cliente es un proveedor es decir si es una persona que le vende artículos o servicios al estado
+                  example: false   
+                entidadFormacion: 
+                  type: boolean
+                  description: Parámetro que índica si es una entidad en formacion previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo.
+                  example: true
+                fechaConstitucion:
+                  type: string
+                  description: |-
+                      Fecha de constitución de la empresa.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "09-07-1998"
+                fechaHoraCreacion:
+                  type: string
+                  description: |-
+                    Parametro que indica la fecha de creacion del cliente, Formato: dd-mm-yyyy hh:mm:ss
+                  example: "16-07-2024 13:22:00" 
+                fechaHoraActualizacion: 
+                  type: string
+                  description: |-
+                    Parámetro que índica la fecha de actualización de la información del cliente empresarial, Formato: dd-mm-yyyy hh:mm:ss
+                  example: "17-07-2024 13:22:00"            
+                bolsaValores:
+                  type: object    
+                  description: Objeto para dar de alta direcciones del cliente.
+                  required:
+                    - cotiza
+                  properties:
+                    cotiza:
+                      type: boolean
+                      description: |-
+                        Indicador de si la compañía cotiza en la bolsa de valores.
+                      example: true
+                    nombre:
+                      type: string
+                      description: |-
+                        Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "NASDAQ"
+                    simboloBursatil:
+                      type: string
+                      description: |-
+                        Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "AAPL"
+
+    responseClientesBusquedas:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - clientes
+            - paginacion
+          description: Lista de clientes registrados
+          properties:
+              clientes:
+                type: array
+                description: Arreglo que contiene una lista con clientes registrados.
+                items:
+                  type: object
+                  required:
+                    - cliente
+                    - usuario
+                  properties:
+                    usuario:
+                      type: string
+                      description: |-
+                        Usuario que registra el cliente moral, para fines de bitacora.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "XA1"  
+                    cliente:
+                      type: object
+                      required:
+                        - idEstatus
+                        - estatus
+                        - sucursal
+                        - nombre
+                        - numeroFiscal
+                        - actividadEconomica
+                        - tipoEntidad
+                        - diasEnProceso    
+                        - cantidadRevisiones
+                      properties:
+                        idEstatus:
+                          type: integer
+                          description: |-
+                            Identificador que contiene el estatus del Cliente.
+                            1: En proceso
+                            2: Rechazado
+                            3: Reproceso
+                            4: Autorizado/Aceptada
+                          example: 1
+                        estatus:
+                          type: string
+                          description: |-
+                            Estatus del Cliente.
+                          example: "Rechazado"    
+                        sucursal: 
+                          type: string
+                          description: |-
+                            Parámetro que índica la sucursal, es decir, la sucursal origen del cliente empresarial.
+                            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                          example: "3579"
+                        nombre:
+                          type: string
+                          description: |-
+                            Valor que corresponde al nombre o razon social del cliente.
+                            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                          example: "Sabritas S de RL de CV"
+                        numeroFiscal:
+                          type: string
+                          description: |-
+                            Número de Identificacion Tributaria (NIT).
+                            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                          example: "03550100218885"
+                        actividadEconomica:
+                          type: string
+                          description: |-
+                            Descripción de la actividad económica principal del cliente.
+                          example: "Generacion de Energia"
+                        tipoEntidad:
+                          type: string
+                          description: |-
+                            Especifica el tipo de entidad a la que pertenece el cliente.          
+                          example: "Entidad lucrativa"    
+                        tipoSociedad:
+                          type: string
+                          description: |-
+                            Especifica el tipo de sociedad del cliente.         
+                          example: "Sociedad Civil"
+                        otroTipoSociedad:
+                          type: string
+                          description: |-
+                            Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+                          example: "Clubes Sociales"
+                        nacionalidad: 
+                          type: string
+                          description: |-
+                            Parámetro que índica la nacionalidad de la empresa o persona moral (juridica).
+                          example: "ARGENTINO"
+                        diasEnProceso: 
+                          type: integer
+                          description: Parámetro que índica la cantidad de días que le toma a cada área correspondiente validar al cliente en proceso. 
+                          example: 3 
+                        cantidadRevisiones: 
+                          type: integer
+                          description: Parámetro que índica cuántas veces se ha evaluado la información del cliente por diferentes servicios. 
+                          example: 3  
+                        fechaHoraCreacion:
+                          type: string
+                          description: |-
+                            Parametro que indica la fecha de creacion del cliente, Formato: dd-mm-yyyy hh:mm:ss
+                          example: "16-07-2024 13:22:00"  
+              paginacion:
+                type: object
+                required:
+                  - totalPaginas
+                  - totalRegistrosPorPagina
+                  - totalRegistros
+                  - pagina
+                properties:
+                  totalPaginas:
+                    type: integer
+                    description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                    example: 200
+                  totalRegistrosPorPagina:
+                    type: integer
+                    description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                    example: 15
+                  totalRegistros:
+                    type: integer
+                    description: Universo total de información de registros
+                    example: 3000
+                  pagina:
+                    type: integer
+                    description: Número de pagina solicitada
+                    example: 1
+
+    responseSinResultado:
+      type: object
+      required:
+        - mensaje
+        - folio
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: Folio identificador de la petición
+          example: "202406232439576fd108c10Z05NOG"
+
+    responseContactoPost:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - clienteAlnova
+          properties:
+            clienteAlnova:
+              type: string
+              description: |-
+                Identificador alnova (Bancario) asignado al cliente.
+                `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "03478782"
+
+    responseClientesPost:
+      type: object
+      required:
+        - mensaje
+        - folio
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        
+    requestClientesPost:
+      type: object
+      required:
+        - usuario
+        - cliente
+      properties:
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"        
+        cliente:
+          type: object
+          required:
+            - idTipoEntidad
+            - idNacionalidad
+            - nombre
+            - numeroFiscal
+            - actividadEconomica
+            - proveedorEstado
+            - entidadFormacion
+            - fechaConstitucion
+            - bolsaValores
+          properties:
+            idTipoEntidad:
+              type: integer
+              description: |-
+                Identificador del tipo de entidad.         
+              example: 1
+            idTipoSociedad:
+              type: integer
+              description: |-
+                Identificador del tipo de sociedad.         
+              example: 1
+            idNacionalidad:
+              type: integer
+              description: |-
+                Identificador de la nacionalidad de la empresa o persona moral (juridica).
+              example: 1
+            otroTipoSociedad:
+              type: string
+              description: |-
+                Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+              example: "Clubes Sociales " 
+            nombre:
+              type: string
+              description: |-
+                Valor que corresponde al nombre o razon social del cliente. 
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "Sabritas S de RL de CV"
+            nombreComercial:
+              type: string
+              description: |-
+                Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+              example: "Sabritas"
+            numeroFiscal:
+              type: string
+              description: |-
+                Número de Identificacion Tributaria (NIT).
+                `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "03550100218885"
+            actividadEconomica:
+              type: string
+              description: |-
+                Descripción de la actividad económica principal del cliente.
+              example: "Generacion de Energia"
+            proveedorEstado:
+              type: boolean
+              description: Campo que indica si el cliente es un proveedor es decir si es una empresa que le vende artículos o servicios al estado.
+              example: false
+            entidadFormacion: 
+              type: boolean
+              description: Parámetro que índica si es una entidad en formacion previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo. 
+              example: true
+            fechaConstitucion:
+              type: string
+              description: |-
+                  Fecha de constitución de la empresa.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "09-07-1998"
+            bolsaValores:
+              type: object    
+              description: Objeto para dar de alta direcciones del cliente.
+              required:
+                - cotiza
+              properties:
+                cotiza:
+                  type: boolean
+                  description: |-
+                    Indicador de si la compañía cotiza en la bolsa de valores.
+                  example: true
+                nombre:
+                  type: string
+                  description: |-
+                    Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+                    `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: NASDAQ
+                simboloBursatil:
+                  type: string
+                  description: |-
+                    Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+                    `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "AAPL"       
+
+    requestClientesDirecciones:
+      type: object
+      description: Objeto para dar de alta/actualizar direcciones del cliente.
+      required:
+        - usuario
+        - numeroFiscal
+        - direcciones
+      properties:
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"
+        numeroFiscal:
+          type: string
+          description: |-
+            Número de Identificacion Tributaria (NIT).
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+        direcciones:
+          type: array
+          description: Arreglo que contiene una lista con las direcciones del cliente.
+          items:
+            type: object
+            required:
+            - idTipo
+            - idZona
+            - idPais
+            - departamento
+            - municipio
+            - colonia
+            - calle
+            - numeroExterior
+            - codigoPostal
+            description: Objeto que contiene campos con relación a la dirección del cliente.
+            properties:
+              idTipo:
+                type: integer
+                description: |-
+                  Identificador del tipo de direccion que se registra.
+                  1: Principal
+                  2: Secundario
+                  3: Coorporativo
+                example: 1
+              idPais:
+                type: integer
+                description: |-
+                  Identificador del país de la direccion.
+                example: 2
+              idZona:
+                type: integer
+                description: |-
+                  Identificador de la zona donde se encuentra la direccion.
+                example: 2      
+              departamento:
+                type: string
+                description: |-
+                  Departamento (estado o provincia) de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "COLON"
+              municipio:
+                type: string
+                description: |-
+                  Municipio (ciudad o localidad) de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "CHOLOMA"
+              colonia:
+                type: string
+                description: |-
+                  Colonia o barrio de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "BANDERAS"
+              calle:
+                type: string
+                description: |-
+                  Nombre de la calle de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Los girasoles 2da sur"
+              numeroInterior:
+                type: string
+                description: |-
+                  Número interior de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "2A335F"
+              numeroExterior:
+                type: string
+                description: |-
+                  Número exterior de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "BD752"
+              codigoPostal:
+                type: string
+                description: |-
+                  Código postal de la direccion.
+                  `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "34523"
+
+    requestClientesContactos:
+      type: object
+      description: Objeto para dar de alta/actualizar informacion de contacto de un cliente.
+      required:
+        - usuario
+        - cliente
+      properties:
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"
+        cliente:
+          type: object
+          required:
+            - usuario
+            - numeroFiscal
+            - numeroTelefono
+            - correoElectronico
+          properties:
+            numeroFiscal:
+              type: string
+              description: |-
+                Número de Identificacion Tributaria (NIT).
+                `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "03550100218885"
+            numeroTelefono:
+              type: string
+              description: |-
+                Número de telefono del cliente
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "+502 5555555555"
+            numeroCelular:
+              type: string
+              description: |-
+                Número de celular del cliente o segundo número
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "+502 6666666666"
+            correoElectronico:
+              type: string
+              description: |-
+                Correo electronico del cliente
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "ejemplo@mail.com" 
+            fax:
+              type: string
+              description: |-
+                Número de fax del cliente.
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "+502 7777777777"
+            sitioWeb:
+              type: string
+              description: |-
+                Sitio web del cliente.
+              example: "www.sitio.com"
+
+    requestClientesPut:
+      type: object
+      required:
+        - usuario
+        - cliente
+      properties:
+        usuario:
+          type: string
+          description: |-
+            Usuario que registra el cliente moral, para fines de bitacora.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "XA1"        
+        cliente:
+          type: object
+          required:
+            - idEstatus
+            - idTipoEntidad
+            - idNacionalidad
+            - nombre
+            - actividadEconomica
+            - numeroFiscal
+            - proveedorEstado
+            - entidadFormacion
+            - fechaConstitucion
+            - bolsaValores
+          properties:
+            idEstatus:
+              type: integer
+              description: |-
+                Identificador que contiene el estatus del Cliente.
+                1: En proceso
+                2: Rechazado
+                3: Reproceso
+                4: Autorizado/Aceptada
+              example: 1 
+            idTipoEntidad:
+              type: integer
+              description: |-
+                Identificador del tipo de entidad.         
+              example: 1
+            idTipoSociedad:
+              type: integer
+              description: |-
+                Identificador del tipo de sociedad.         
+              example: 1
+            idNacionalidad:
+              type: integer
+              description: |-
+                Identificador de la nacionalidad de la empresa o persona moral (juridica).
+              example: 1
+            otroTipoSociedad:
+              type: string
+              description: |-
+                Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+              example: "Clubes Sociales"
+            nombre:
+              type: string
+              description: |-
+                Valor que corresponde al nombre o razon social del cliente. 
+                `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "Sabritas S de RL de CV"
+            nombreComercial:
+              type: string
+              description: |-
+                Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+              example: "Sabritas"
+            numeroFiscal:
+              type: string
+              description: |-
+                Número de Identificacion Tributaria (NIT).
+                `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "03550100218885"
+            actividadEconomica:
+              type: string
+              description: |-
+                Descripción de la actividad económica principal del cliente.
+              example: "Generacion de Energia"
+            proveedorEstado:
+              type: boolean
+              description: Campo que indica si el cliente es un proveedor es decir si es una empresa que le vende artículos o servicios al estado.
+              example: false
+            entidadFormacion: 
+              type: boolean
+              description: Parámetro que índica si es una entidad en formacion previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo. 
+              example: true
+            fechaConstitucion:
+              type: string
+              description: |-
+                  Fecha de constitución de la empresa.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "09-07-1998"
+            bolsaValores:
+              type: object    
+              description: Objeto para dar de alta direcciones del cliente.
+              required:
+                - cotiza
+              properties:
+                cotiza:
+                  type: boolean
+                  description: |-
+                    Indicador de si la compañía cotiza en la bolsa de valores.
+                  example: true
+                nombre:
+                  type: string
+                  description: |-
+                    Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+                    `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "NASDAQ"
+                simboloBursatil:
+                  type: string
+                  description: |-
+                    Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+                    `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "AAPL"   
+
+    requestEscriturasBusquedasPost: 
+      type: object
+      required:
+        - numeroFiscal
+      properties: 
+        numeroFiscal:
+          type: string
+          description: |-
+            Numero de Identificacion Tributaria (NIT).
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+
+    responseEscriturasBusquedasPost: 
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: Folio identificador de la petición
+          example: "202406232439576fd108c10Z05NOG"
+        resultado: 
+          type: object
+          required:
+          - usuario
+          - escritura
+          properties:
+            usuario:
+              type: string
+              description: |-
+                Usuario que realiza la operacion, para fines de bitacora.
+                `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "XA1"
+            escritura:
+              type: object
+              required:
+                - fechaHoraCreacion
+                - clave
+                - notarioAutorizante
+                - fechaRegistro
+              properties:
+                clave: 
+                  type: string
+                  description: |-
+                    Parámetro que índica el número de la escritura pública del cliente moral.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "A03478782FB"
+                notarioAutorizante: 
+                  type: string
+                  description: |- 
+                    Parámetro que índica el nombre del notario autorizante. 
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "Francisco Ramon Asencio Dubon"
+                fechaRegistro: 
+                  type: string
+                  description: Parámetro que índica la fecha de registro de la escritura pública del cliente, es decir, la fecha en que se finaliza el trámite de la alta.
+                  example: "09-07-2009"
+                fechaHoraCreacion:
+                  type: string
+                  description: |-
+                    Parámetro que indica la fecha de creacion de la escritura del cliente en el sistema onboarding, aunque este no este registrado completamente.  Formato: dd-mm-yyyy hh:mm:ss
+                  example: "16-07-2024 13:22:00"
+                fechaHoraActualizacion: 
+                  type: string
+                  description: |-
+                    Parámetro que índica la fecha de actualización de la información del cliente empresarial, Formato: dd-mm-yyyy hh:mm:ss
+                  example: "17-07-2024 13:22:00"
+
+    escrituraConsultaRequest: 
+      type: object 
+      required:
+        - numeroFiscal
+        - numeroPagina 
+        - registrosPagina
+      properties:
+        numeroFiscal:   
+          type: string
+          description: |-
+              Numero de Identificacion Tributaria (NIT).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+        numeroPagina:
+          type: integer
+          description:  |-
+            Número de pagina solicitado.
+          example: 1
+        registrosPagina:
+          type: integer
+          description:  |-
+            Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15.
+          example: 15
+
+    escriturasResponseConsulta:
+      type: object
+      required:
+        - mensaje
+        - folio
+        - resultado
+      properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: Folio identificador de la petición
+          example: "202406232439576fd108c10Z05NOG"
+        resultado: 
+          type: object
+          required:
+            - versiones
+            - paginacion
+          properties: 
+            versiones:
+              type: array 
+              description: versiones de la escritura del cliente
+              items: 
+                type: object
+                required: 
+                  - usuario
+                  - version
+                description: versiones de la escritura del cliente
+                properties:                   
+                  usuario:
+                    type: string
+                    description: |-
+                      Usuario que realiza la operacion, para fines de bitacora.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "XA1"
+                  version:
+                    type: object
+                    description: versiones de la escritura del cliente
+                    required:
+                      - id
+                      - idTipoModificacion
+                      - clave
+                      - notarioAutorizante
+                      - fechaRegistro
+                      - fechaHoraCreacion
+                    properties:
+                      id: 
+                        type: integer
+                        description: Identificador de la nueva versión de la escritura pública que el cliente actualizó en el notario público.
+                        example: 1
+                      idTipoModificacion: 
+                        type: integer
+                        description: |- 
+                          Identificador de la modificación aplicada a la escritura del cliente moral. 
+                          1 - Nombre de la sociedad: Si la empresa cambia su denominación o razón social. 
+                          2 - Patrimonio o capital social: Esto se refiere al aumento o disminución del capital de la empresa. 
+                          3 - Objeto Social:  Si la empresa amplía o modifica las actividades comerciales o de negocio que está autorizada a realizar.
+                        example: 2
+                      clave: 
+                        type: string
+                        description: |-
+                          Parámetro que índica el número de la escritura pública del cliente moral. 
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "A03478782FB" 
+                      notarioAutorizante: 
+                        type: string
+                        description: |- 
+                          Parámetro que índica el nombre del notario autorizante. 
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "Francisco Ramon Asencio Dubon"
+                      fechaRegistro: 
+                        type: string
+                        description: Parámetro que índica la fecha de registro de la escritura pública del cliente, es decir, la fecha en que se finaliza el trámite de la alta.
+                        format: date
+                        pattern: "dd-mm-yyyy"
+                        example: "09-07-2009"
+                      fechaHoraCreacion: 
+                        type: string
+                        description: |-
+                          Parametro que indica la fecha de creacion de la nueva versión de la escritura pública en el sistema onboarding.Formato: dd-mm-yyyy hh:mm:ss
+                        example: "16-07-2024 13:22:00"
+                      fechaHoraActualizacion: 
+                        type: string
+                        description: |-
+                          Parámetro que índica la fecha de actualización de la información del cliente empresarial, Formato: dd-mm-yyyy hh:mm:ss
+                        example: "17-07-2024 13:22:00"
+            paginacion:
+                type: object
+                required:
+                  - totalPaginas
+                  - totalRegistrosPorPagina
+                  - totalRegistros
+                  - pagina
+                properties:
+                  totalPaginas:
+                    type: integer
+                    description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                    example: 2
+                  totalRegistrosPorPagina:
+                    type: integer
+                    description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                    example: 15
+                  totalRegistros:
+                    type: integer
+                    description: Universo total de información de registros
+                    example: 29
+                  pagina:
+                    type: integer
+                    description: Número de pagina solicitada
+                    example: 1
+
+    requestPatentesBusquedasPost: 
+      type: object
+      required:
+        - numeroFiscal
+        - numeroPagina
+        - registrosPagina
+      properties: 
+        numeroFiscal:
+          type: string
+          description: |-
+            Numero de Identificacion Tributaria (NIT).
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "03550100218885"
+        numeroPagina:
+          type: integer
+          description: Número de pagina solicitado
+          example: 1
+        registrosPagina:
+          type: integer
+          description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+          example: 15 
+
+    responsePatentesBusquedasPost:  
+      type: object
+      required:
+        - mensaje 
+        - folio 
+        - resultado 
+      properties: 
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: Folio identificador de la petición
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - patentes 
+            - paginacion 
+          properties:
+            patentes:  
+              type: array
+              description: informacion de la patentes
+              items: 
+                type: object
+                description: informacion de la patentes
+                required:
+                  - usuario
+                  - patente
+                properties:
+                  usuario:
+                    type: string
+                    description: |-
+                      Usuario que registra el cliente moral, para fines de bitacora.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "XA1"  
+                  patente:
+                    type: object
+                    required:   
+                      - id  
+                      - numeroRegistro
+                      - folio
+                      - libro
+                      - fechaRegistro
+                      - fechaHoraCreacion
+                    properties: 
+                      id:
+                        type: integer
+                        description: Identificador de la patente del cliente empresarial. 
+                        example: 1 
+                      numeroRegistro: 
+                        type: string
+                        description: Parámetro que índica el número de registro de una patente de comercio del cliente empresarial, es el número único en el cual una empresa quedó registrada en el Registro Mercantil del país. 
+                        example: "77006"
+                      folio: 
+                        type: integer
+                        description: Parámetro que índica el número de folio de una patente de comercio del cliente empresarial, es el número único en el cual una empresa quedó registrada en el Registro Mercantil del país. 
+                        example: 667
+                      libro: 
+                        type: integer
+                        description: Parámetro que índica el número de libro de una patente de comercio del cliente empresarial, es el número único en el cual una empresa quedó registrada en el Registro Mercantil del país. 
+                        example: 170
+                      fechaRegistro: 
+                        type: string
+                        description: Parámetro que índica la fecha de registro de la patente en el portal. 
+                        example: "16-07-2024"
+                      fechaHoraCreacion: 
+                        type: string
+                        description: |-
+                          Parametro que indica la fecha de creacion de la patente del cliente en el sistema onboarding, es decir, que en base de datos se encuentra el registro.  Formato: dd-mm-yyyy hh:mm:ss
+                        example: "16-07-2024 13:22:00"
+                      fechaHoraActualizacion: 
+                        type: string
+                        description: |-
+                          Parámetro que índica la fecha de actualización de la información del cliente empresarial, Formato: dd-mm-yyyy hh:mm:ss
+                        example: "17-07-2024 13:22:00"
+            paginacion: 
+                type: object
+                required:
+                - totalPaginas
+                - totalRegistrosPorPagina
+                - totalRegistros
+                - pagina
+                properties:
+                  totalPaginas:
+                    type: integer
+                    description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                    example: 200
+                  totalRegistrosPorPagina:
+                    type: integer
+                    description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                    example: 15
+                  totalRegistros:
+                    type: integer
+                    description: Universo total de información de registros
+                    example: 3000
+                  pagina:
+                    type: integer
+                    description: Número de pagina solicitada
+                    example: 1
+
+
+    error400: 
+      type: object     
+      required: 
+        - codigo 
+        - mensaje 
+        - folio 
+        - info 
+        - detalles 
+      properties: 
+        codigo: 
+          type: string 
+          description: Código del error 
+          example: "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001" 
+        mensaje: 
+          type: string 
+          description: Descripción del error 
+          example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida." 
+        folio:  
+          type: string 
+          description: Número de folio de la operación 
+          example: "202406232439576fd108c10Z05NOG" 
+        info: 
+          type: string 
+          description: Rutas de ayuda para atender el error 
+
+          example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.400001" 
+        detalles:   
+          type: array 
+          description: Lista de errores 
+          items: 
+            type: string 
+            description: Lista de detalles de errores. 
+            example: "Parametros incorrectos."
+   
+    error401: 
+      type: object 
+      required:
+        - codigo
+        - mensaje
+        - folio
+        - info
+        - detalles
+      properties: 
+        codigo: 
+          type: string 
+          description: Entrada incorrecta. 
+          example: "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001" 
+        mensaje: 
+          type: string 
+          description: Descripción del error. 
+          example: "No estas autorizado, favor de validar" 
+        folio: 
+          type: string 
+          description: Número de folio de la operación. 
+          example: "202406232439576fd108c10Z05NOG" 
+        info: 
+          type: string 
+          description: Rutas de ayuda para atender el error. 
+          example: "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.401001" 
+        detalles: 
+          type: array 
+          description: Lista de detalles de errores. 
+          items: 
+            type: string 
+            description: Lista de detalles de errores. 
+            example: "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+
+    error404: 
+      type: object 
+      required: 
+        - codigo 
+        - mensaje 
+        - folio 
+        - info 
+        - detalles 
+      properties: 
+        codigo: 
+          type: string 
+          description: Código del error 
+          example: "404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002" 
+        mensaje: 
+          type: string 
+          description: Descripción del error 
+          example: "Información no encontrada, favor de validar." 
+        folio:  
+          type: string 
+          description: Número de folio de la operación 
+          example: "202406232439576fd108c10Z05NOG" 
+        info: 
+          type: string 
+          description: Rutas de ayuda para atender el error 
+          example: "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.404002" 
+        detalles: 
+          type: array 
+          description: Lista de errores 
+          items: 
+            type: string 
+            description: Lista de detalles de errores. 
+            example: "No se obtuvo información relacionada a la consulta."
+
+    error500: 
+      type: object 
+      required: 
+        - codigo 
+        - mensaje 
+        - folio 
+        - info 
+        - detalles 
+      properties: 
+        codigo: 
+          type: string 
+          description: Código del error 
+          example: "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001" 
+        mensaje: 
+          type: string 
+          description: Descripción del error 
+          example: "Ocurrio algo inesperado."
+        folio:  
+          type: string 
+          description: Número de folio de la operación 
+          example: "202406232439576fd108c10Z05NOG" 
+        info: 
+          type: string 
+          description: Rutas de ayuda para atender el error 
+          example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes.500001" 
+        detalles: 
+          type: array 
+          description: Lista de errores 
+          items: 
+            type: string 
+            description: Lista de detalles de errores. 
+            example: "Error interno del servidor."
+
+    summary:
+      type: object
+      properties:
+        api-name:
+          type: string
+          description: API para Gestion de Clientes.
+          example: "Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Gestion-Clientes-v1"
+        clientes-post:
+          type: object
+          properties:
+            displayName:
+              type: string
+              description: Recurso que permite dar de alta un nuevo cliente en el sistema onboarding.
+              example: "Alta de un cliente nuevo en el sistema onboarding"
+        clientes-put: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite actualizar un cliente existente en el sistema onboarding.
+              example: "Actualización del cliente en el sistema onboarding" 
+        clientes-busquedas-post:
+          type: object
+          properties:
+            displayName:
+              type: string
+              description: Recurso que permite la busqueda de clientes en el sistema onboarding.
+              example: "Consulta de los clientes en el sistema onboarding"
+        clientes-numero-fiscal-busquedas-post:
+          type: object
+          properties:
+            displayName:
+              type: string
+              description: Recurso que permite la busqueda de cliente filtrado por numero fiscal en el sistema onboarding.
+              example: "Consulta del cliente a tráves del número fiscal"
+        clientes-direcciones-post: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite la alta de la dirección del cliente en el sistema onboarding. 
+              example: "Alta de la dirección del cliente en el sistema onboarding"
+        clientes-direcciones-put: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite la actualización de direcciones de un cliente en el sistema onboarding. 
+              example: "Actualización de las direcciones de un cliente en el sistema"
+        clientes-direcciones-delete: 
+          type: object
+          properties: 
+            displayName:
+              type: string 
+              description: Recurso que permite la eliminación de direcciones de un cliente en el sistema onboarding. 
+              example: "Eliminación de direcciones de un cliente en el sistema"
+        clientes-direcciones-busquedas-post: 
+          type: object
+          properties: 
+            displayName:  
+              type: string
+              description: Recurso que permite consultar las direcciones de un cliente específico atráves de su id único. 
+              example: "Consulta de las direcciones de un cliente específico atráves del id"
+        clientes-contactos-post: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite la alta del contacto de un cliente en el sistema onboarding. 
+              example: "Añta de un contacto para un cliente en el sistema"
+        clientes-contactos-put: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite la actualización del contacto de un cliente en el sistema onboarding. 
+              example: "Actualización del contracto de un cliente en el sistema"
+        clientes-contactos-busquedas-post: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que permite la búsqueda del contacto de un cliente específico atráves del id. 
+              example: "Consulta del contacto de un cliente en el sistema"
+
+        clientes-escrituras-busquedas:
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que consulta de las escrituras del cliente moral. 
+              example: "Consulta de las escrituras del cliente moral."
+
+        clientes-escrituras-versiones-busquedas-post: 
+          type: object
+          properties: 
+            displayName:
+              type: string 
+              description: Recurso que realiza la consultya de las nuevas versiones de la escritura pública del cliente moral. 
+              example: "Búsqueda de las nuevas versiones de la escritura pública del cliente moral."
+
+        clientes-patentes-busquedas-post: 
+          type: object
+          properties: 
+            displayName:
+              type: string
+              description: Recurso que realiza la búsqueda de las patentes del cliente moral. 
+              example: Consulta de las patentes del cliente moral.

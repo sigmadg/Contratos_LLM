@@ -1,0 +1,864 @@
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: API Socios Comerciales Abonos
+  description: API para realizar procesos de abonos por medio de un socio comercial
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /socios-comerciales/sistemas-lam/gtm/cyc/cobranza/abonos/v1
+
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions:
+  Bearer:
+    description: >
+      Para acceder a la API se debe pasar un token válido en todas las consultas.
+      La siguiente sintaxis se debe utilizar en el encabezado 'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+
+paths:
+  /abonos:
+    post:
+      summary: Realiza un abono en base a un saldo consultado previamente
+      description: Realiza un abono en base a un saldo consultado previamente el abono es realizado por el cliente
+      tags:
+        - Abonos Por Socios Comerciales
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador para el cifrado y descifrado de llaves asimetricas
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          type: string
+          required: true
+          default: "202406232439576fd108c10Z05NOG"
+
+        - in: header
+          name: x-id-socio-comercial
+          type: integer
+          description: |-
+            Identificador del socio comercial desde la cual se origina la solicitud
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+              1: Tigo
+              2: Pronet
+          required: true
+          default: 1
+
+        - in: body
+          name: Parámetros de entrada
+          required: true
+          description: Parámetros necesarios para realizar el pago de un abono
+          schema:
+            $ref: "#/definitions/requestAbonos"
+
+      responses:
+        201:
+          description: Elemento creado.
+          schema:
+            $ref: "#/definitions/responseAbonos"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "referenciaPago": "7H3H763877987530982"
+                }
+              }
+        
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        
+        401:
+          description: Sin autorizacion
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+  /abonos/busquedas:
+    post:
+      summary: Consulta los saldos a deber del cliente
+      description: Consulta los saldos a deber del cliente por medio de su número de identificación oficial
+      tags:
+        - Abonos Por Socios Comerciales
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador para el cifrado y descifrado de llaves asimetricas
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          type: string
+          required: true
+          default: "202406232439576fd108c10Z05NOG"
+
+        - in: header
+          name: x-id-socio-comercial
+          type: integer
+          description: |-
+            Identificador del socio comercial desde la cual se origina la solicitud
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+              1: Tigo
+              2: Pronet
+          required: true
+          default: 1
+
+        - in: body
+          name: Parámetros de entrada
+          required: true
+          description: Parámetros necesarios para consultar los saldos del cliente a abonar
+          schema:
+            $ref: "#/definitions/requestAbonosBusquedas"
+
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: "#/definitions/responseAbonosBusquedas"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "folioSeguimiento": "Y2UU4773HDHHE730948JD",
+                  "cliente": {
+                    "nombre": "Juan Carlos",
+                    "primerApellido": "Guzman",
+                    "segundoApellido": "Perez",
+                    "apellidoCasada": "Merced"
+                  },
+                  "abono": {
+                    "idPromocion": 1,
+                    "monto": {
+                      "requerido": "45.00",
+                      "sugerido": "90.00",
+                      "liquida": "350.55",
+                      "planPago": "200.00",
+                      "promocion": "40.00"
+                    }
+                  }
+                }
+              }
+
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+
+        401:
+          description: Sin autorizacion
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+
+        404:
+          description: No encontrado
+          schema:
+            $ref: "#/definitions/error404"
+          examples:
+            application/json: |-
+              {
+                "codigo": "404.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+  /abonos/confirmaciones:
+    post:
+      summary: Realiza una confirmación del pago del cliente
+      description: Realiza una confirmación de que el abono hecho por el cliente se realizo
+      tags:
+        - Abonos Por Socios Comerciales
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador para el cifrado y descifrado de llaves asimetricas
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          type: string
+          required: true
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-socio-comercial
+          type: integer
+          description: |-
+            Identificador del socio comercial desde la cual se origina la solicitud
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+              1: Tigo
+              2: Pronet
+          required: true
+          default: 1
+        - in: body
+          name: Parámetros de entrada
+          required: true
+          description: Parámetros necesarios para confirmar que se realizo un abono
+          schema:
+            $ref: "#/definitions/requestAbonosConfirmaciones"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: "#/definitions/responseAbonosConfirmaciones"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin autorizacion
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+  /abonos/cancelaciones:
+    post:
+      summary: Cancela un abono del cliente
+      description: Cancela un abono del cliente por medio de un folio de seguimiento (Esto aplica solo por Time Out es decir si el api de pago no contesta en menos de 10 segundos se lanza esta petición)
+      tags:
+        - Abonos Por Socios Comerciales
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador para el cifrado y descifrado de llaves asimetricas
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          type: string
+          required: true
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-socio-comercial
+          type: integer
+          description: |-
+            Identificador del socio comercial desde la cual se origina la solicitud
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+              1: Tigo
+              2: Pronet
+          required: true
+          default: 1
+        - in: body
+          name: Parámetros de entrada
+          required: true
+          description: Parámetros necesarios para realizar la cancelación de un pago
+          schema:
+            $ref: "#/definitions/requetsAbonosCancelaciones"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: "#/definitions/responseAbonosCancelaciones"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin autorizacion
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+definitions:
+  requestAbonos:
+    type: object
+    required:
+      - folioSeguimiento
+      - folioSeguimientoSocio
+      - montoAbono
+    properties:
+      folioSeguimiento:
+        type: string
+        description: |-
+          Número de referencia de seguimiento obtenido en el recurso de consulta 
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Y2UU4773HDHHE730948JD"
+      folioSeguimientoSocio:
+        type: string
+        description: |-
+          Número de referencia de seguimiento del socio comercial
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "2320556340103"
+      agenciaOperadora:
+        type: string
+        description: |-
+          Número identificador de la agencia que realiza la operacion
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Y2UU4773HDHHE730948JD"
+      montoAbono:
+        type: string
+        description: |-
+          Es el monto que el cliente abona a su deuda
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "45.00"
+
+  responseAbonos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        description: Objeto que contiene la respuesta del pago
+        required:
+          - referenciaPago
+        properties:
+          referenciaPago:
+            type: string
+            description: |-
+              Es el número de referencia de la transaccion que retorna Banco Azteca para el abono realizado
+            example: "7H3H763877987530982"
+
+  requestAbonosBusquedas:
+    type: object
+    required:
+      - identificacionOficial
+    properties:
+      identificacionOficial:
+        type: string
+        description: |-
+          Número de identificación oficial del cliente
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "2320556340103"
+      agenciaOperadora:
+        type: string
+        description: |-
+          Número identificador de la agencia que realiza la operacion
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "2320556340103"
+
+  responseAbonosBusquedas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        description: Objeto que contiene la respuesta de la consulta
+        required:
+          - folioSeguimiento
+          - cliente
+        properties:
+          folioSeguimiento:
+            type: string
+            description: |-
+              Campo que contiene la referencia generada para la consulta
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "Y2UU4773HDHHE730948JD"
+          cliente:
+            type: object
+            required:
+              - nombre
+              - primerApellido
+              - segundoApellido
+            description: Informacion del cliente que se esta buscando el abono
+            properties:
+              nombre:
+                type: string
+                description: |-
+                  Campo que contiene los nombres del cliente
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Juan Carlos"
+              primerApellido:
+                type: string
+                description: |-
+                  Campo que contiene el primer apellido (paterno) del cliente
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Guzman"
+              segundoApellido:
+                type: string
+                description: |-
+                  Campo que contiene el segundo apellido (materno) del cliente
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Perez"
+              apellidoCasada:
+                type: string
+                description: |-
+                  Campo que contiene el apellido de casada del cliente (solo aplica en Guatemala)
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Merced"
+          abono:
+            type: object
+            description: Informacion del abono del cliente
+            required:
+              - monto
+            properties:
+              idPromocion:
+                type: integer
+                description: |-
+                  Campo que contiene el tipo de promoción que se le hace al cliente en base a su abono
+                  1: Promesa ponte al día
+                  2: Promoción relámpago
+                example: 1
+              monto:
+                type: object
+                description: Objeto que contiene los campos relacionados con un abono del cliente
+                required:
+                  - requerido
+                  - liquida
+                  - sugerido
+                properties:
+                  requerido:
+                    type: string
+                    description: |-
+                      Campo que contiene el abono que debe pagar el cliente al día, es el saldo atrasado mas el moratorio para que el cliente se ponga al corriente
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "45.00"
+                  sugerido:
+                    type: string
+                    description: |-
+                      Campo que contiene el requerido más una semana
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "90.00"
+                  liquida:
+                    type: string
+                    description: |-
+                      Campo que contiene el saldo que se le ofrece al cliente para liquidar su deuda, se quita moratorios ordinarios
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "350.55"
+                  planPago:
+                    type: string
+                    description: |-
+                      Campo que contiene el saldo que se le ofrece al cliente en caso de que haya elegido un plan de para regularizar su credito
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "200.00"
+                  promocion:
+                    type: string
+                    description: |-
+                      Campo que contiene el pago que sugiere el sistema, pero depende del tipo de promoción
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "40.00"
+
+  requestAbonosConfirmaciones:
+    type: object
+    required:
+      - folioSeguimiento
+      - referenciaPago
+    properties:
+      folioSeguimiento:
+        type: string
+        description: |-
+          Número de referencia de seguimiento obtenido en el recurso de consulta 
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Y2UU4773HDHHE730948JD"
+      referenciaPago:
+        type: string
+        description: |-
+          Número de referencia del movimiento obtenida en respuesta del pago del abono
+        example: "7H3H763877987530982"
+      agenciaOperadora:
+        type: string
+        description: |-
+          Número identificador de la agencia que realiza la operacion
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7H3H763877987530982"
+
+  responseAbonosConfirmaciones:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+
+  requetsAbonosCancelaciones:
+    type: object
+    required:
+      - folioSeguimiento
+    properties:
+      folioSeguimiento:
+        type: string
+        description: |-
+          Número de referencia de seguimiento obtenido en el recurso de consulta 
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Y2UU4773HDHHE730948JD"
+      agenciaOperadora:
+        type: string
+        description: |-
+          Número identificador de la agencia que realiza la operacion
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "2320556340103"
+
+  responseAbonosCancelaciones:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+
+  error400:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida."
+      folio:
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.400001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Parametros incorrectos."
+
+  error401:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Entrada incorrecta.
+        example: "401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001"
+      mensaje:
+        type: string
+        description: Descripción del error.
+        example: "No estas autorizado, favor de validar"
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error.
+        example: "https://baz-developer.bancoazteca.com.mx/info#401.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.401001"
+      detalles:
+        type: array
+        description: Lista de detalles de errores.
+        items:
+          type: string
+          description: Lista de errores
+          example: "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+
+  error404:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "404.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.404001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "Información no encontrada, favor de validar."
+      folio:
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#404.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.404001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "No se obtuvo información relacionada a la consulta."
+
+  error500:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "Ocurrio algo inesperado."
+      folio:
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Socios-Comerciales-Sistemas-Lam-Gtm-Cyc-Cobranza-Abonos.500001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Error interno del servidor."
+
+  summary:
+    type: object
+    properties:
+      api-name:
+        type: string
+        description: API para consultar la informacion (nombre, domicilio, fecha de nacimiento) de un cliente por medio de su número Identificacion oficial
+        example: "socios-comerciales-sistemas-lam-gtm-cyc-cobranza-abonos-v1"
+      abonos-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Realiza un abono en base a un saldo consultado previamente
+            example: Realiza el abono de un pago en base a un saldo consultado previamente del cliente
+      abonos-busquedas-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Consulta los saldos a deber del cliente
+            example: Consulta los saldos a deber del cliente por medio de su número de identificación oficial
+      abonos-confirmaciones-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Realiza una confirmación del pago del cliente
+            example: Realiza una confirmación de que el pago del cliente se realizo correctamente
+      abonos-cancelaciones-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Realiza la cancelación del pago del cliente
+            example: Realiza una cancelación de un abono del cliente

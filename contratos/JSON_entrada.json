@@ -1,0 +1,21 @@
+{
+  "usuario": "XA1",
+  "cliente": {
+    "idTipoEntidad": 1,
+    "idTipoSociedad": 1,
+    "idNacionalidad": 1,
+    "otroTipoSociedad": "Clubes Sociales ",
+    "nombre": "Sabritas S de RL de CV",
+    "nombreComercial": "Sabritas",
+    "numeroFiscal": "03550100218885",
+    "actividadEconomica": "Generacion de Energia",
+    "proveedorEstado": false,
+    "entidadFormacion": true,
+    "fechaConstitucion": "09-07-1998",
+    "bolsaValores": {
+      "cotiza": true,
+      "nombre": "NASDAQ",
+      "simboloBursatil": "AAPL"
+    }
+  }
+}

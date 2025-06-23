@@ -1,0 +1,2800 @@
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: API Gestion Clientes Morales.
+  description: |-
+    API Gestion Clientes Alnova, esta api cumple la necesidad de gestionar el cliente alnova el cual sirve como un identificador del cliente dentro de alnova.
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /sistemas-lam/gtm/captacion/alnova/gestion-clientes-morales/v1
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions:
+  Bearer:
+    description: |-
+      Para acceder a la API se debe pasar un token válido en todas las
+      consultas. La siguiente sintaxis se debe utilizar en el encabezado
+      "Authorization" :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+paths:
+  /clientes-alnova:
+    post:
+      description: Recurso que realiza la creación del cliente alnova para personas morales (juridicas) mediante la información del cliente.
+      summary: Creación del cliente alnova para personas morales.
+      tags:
+        - Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para creación de cliente alnova.
+          schema:
+            $ref: "#/definitions/resquestClientesAlnovaPost"
+      responses:
+        201:
+          description: Elemento creado
+          schema:
+            $ref: "#/definitions/responseClientesAlnovaPost"
+          examples:
+            application/json: |
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "clienteAlnova": "03478782"
+                }
+              }
+
+
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []    
+    put:
+      description: Recurso que realiza la actualización del cliente alnova para personas morales (jurídicas) del cliente empresarial. 
+      summary: Actualización de los datos básicos para personas morales. 
+      tags:
+        - Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body 
+          required: true
+          description: Parámetros de entrada necesarios para la actualización de información.
+          schema:
+            $ref: '#/definitions/requestClientesAlnovaPut'        
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responseClientesAlnovaPut"
+          examples:
+            application/json:
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /clientes-alnova/detalles/busquedas: 
+    post:
+      summary: Recurso que obtiene la información en mantenimiento de un cliente moral
+      description:  Obtiene la información del cliente que se encuentra en mantenimiento 
+      tags:
+        - Morales 
+      consumes:
+        - application/json
+      produces: 
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para creación de cliente alnova.
+          schema:
+            $ref: "#/definitions/resquestClientesAlnovaDetallesBusquedas"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: '#/definitions/responseClientesAlnovaDetallesBusquedas'
+          examples:
+            application/json:
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "idActividadEconomica": 1,
+                  "idNacionalidad": 1,
+                  "idNacionalidadGrupo": 1,
+                  "nombre": "Sabritas S de RL de CV",
+                  "nombreGrupo": "PepsCo",
+                  "numeroFiscal": "MABD970530A98",
+                  "numeroIdentificacionOficial": "50743333",
+                  "sucursalGestora": "191",
+                  "sucursalModificacion": "199",
+                  "fechaRegistro": "09-07-1998",
+                  "fechaActualizacion": "09-07-1998",
+                  "registroNotarial": {
+                    "folioEscrituraPoderes": "7676",
+                    "folioEscrituraConstitutiva": "43624",
+                    "fechaConstitucion": "09-07-1998",
+                    "poder": {
+                      "idDepartamento": 22,
+                      "folio": "453",
+                      "fechaRegistro": "09-07-1998"
+                    },
+                    "constancia": {
+                      "idDepartamento": 22,
+                      "folio": "452",
+                      "fechaRegistro": "09-07-1998"
+                    }
+                  },
+                  "domicilio": {
+                    "departamento": "COMAYAHUA",
+                    "municipio": "CHOLOMA",
+                    "colonia": "BANDERAS",
+                    "calle": "Madero",
+                    "numeroExterior": "29",
+                    "numeroInterior": "5",
+                    "codigoPostal": "04101"
+                  },
+                  "contacto": {
+                    "correoElectronico": "mail@mail.com",
+                    "telefono": "29384752",
+                    "fax": "30384752"
+                  }
+                }
+              }
+
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+
+        404:
+          description: Información no Encontrada
+          schema:
+            $ref: '#/definitions/error404'
+          examples:
+            application/json:
+              {
+                "codigo": "404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+            
+  /clientes-alnova/datos-complementarios:
+    post: 
+      summary: Alta de datos complementarios del cliente empresarial. 
+      description: Recurso que realiza el alta de los datos complementarios del cliente.
+      tags:
+        - Morales
+      produces: 
+      - application/json
+      consumes: 
+      - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 012322
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: "#/definitions/requestClientesAlnovaDatosComplementariosPost"
+      responses:
+        201:
+          description: Elemento creado
+          schema:
+            $ref: '#/definitions/responseClientesAlnovaDatosComplementariosPost'
+          examples:
+            application/json:
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+    put: 
+      summary: Actualización de datos complementarios de la cuenta del cliente empresarial. 
+      description: Recurso que realiza el mantenimiento de los datos complementarios para la apertura de cuenta del cliente.
+      tags:
+        - Morales
+      produces: 
+      - application/json
+      consumes: 
+      - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 012322
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: "#/definitions/requestClientesAlnovaDatosComplementariosPut"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: '#/definitions/responseClientesAlnovaDatosComplementariosPut'
+          examples:
+            application/json:
+              {
+              "mensaje": "Operación exitosa",
+              "folio": "202406232439576fd108c10Z05NOG"
+              }
+
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /clientes-alnova/datos-complementarios/busquedas: 
+    post: 
+      summary: Consulta de datos complementarios de la cuenta del cliente empresarial. 
+      description: Recurso que realiza la consulta de los datos complementarios para la apertura de cuenta del cliente empresarial.
+      tags:
+        - Morales
+      produces: 
+      - application/json
+      consumes: 
+      - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 012322
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: "#/definitions/requestClientesAlnovaDatosComplementariosBusquedasPost"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: '#/definitions/responseClientesAlnovaDatosComplementariosBusquedasPost'
+          examples:
+            application/json:
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "idTipoEntidad": 1,
+                  "idTipoSociedad": 1,
+                  "idPaisConstitucion": 1,
+                  "nombreComercial": "Sabritas",
+                  "otroTipoSociedad": "ejemplo",
+                  "sitioWeb": "www.sitio.com",
+                  "proveedorEstado": false,
+                  "enTramite": true,
+                  "bolsaValores": {
+                    "cotiza": true,
+                    "nombre": "NASDAQ",
+                    "simboloBursatil": "AAPL"
+                  },
+                  "domicilio": {
+                    "idPais": 1,
+                    "idZona": 2,
+                    "departamento": "COLON",
+                    "municipio": "CHOLOMA",
+                    "colonia": "BANDERAS",
+                    "calle": "Los girasoles 2da sur",
+                    "numeroInterior": "2A335F",
+                    "numeroExterior": "BD752",
+                    "codigoPostal": "34523"
+                  },
+                  "contacto": {
+                    "telefono": "29384752",
+                    "telefonoAdicional": "29384752"
+                  }
+                }
+              }
+
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles":[
+                    "Parametros incorrectos."
+                  ]
+              }
+
+        401:
+          description: No autorizado
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+                ]
+              }
+              
+        404:
+          description: Información no Encontrada
+          schema:
+            $ref: '#/definitions/error404'
+          examples:
+            application/json:
+              {
+                "codigo": "404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }                
+  /clientes-alnova/busquedas:
+    post:
+      summary: Consulta de información de la persona por NIT.
+      description: Recurso que se utiliza para realizar la busqueda de la información de la persona moral mediante su NIT.
+      tags:
+        - Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOGMDJHI36
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: "#/definitions/requestClientesAlnovaBusquedas"
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: '#/definitions/responseClientesAlnovaBusquedas'
+          examples:
+            application/json:
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "clientes": [
+                    {
+                      "idTipoIdentificacion": 3,
+                      "clienteAlnova": "00537642",
+                      "nombre": "MONEY GRAM GUATEMALA",
+                      "otroIdentificacion": "50743333",
+                      "domicilio": {
+                        "departamento": "COVIAS",
+                        "municipio": "CHOLOMA",
+                        "colonia": "BANDERAS",
+                        "calle": "Los girasoles 2da sur",
+                        "numeroExterior": "018",
+                        "numeroInterior": "0102",
+                        "codigoPostal": "01009"
+                      }
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json:
+              {
+                "codigo": "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin autorización
+          schema:
+            $ref: '#/definitions/error401'
+          examples:
+            application/json:
+              {
+                "codigo": "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo."
+                ]
+              }
+        404:
+          description: Información no Encontrada
+          schema:
+            $ref: '#/definitions/error404'
+          examples:
+            application/json:
+              {
+                "codigo": "404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json:
+              {
+                "codigo": "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+     
+        
+definitions:
+
+  resquestClientesAlnovaPost:
+   type: object
+   required:
+      - usuario
+      - terminal
+      - cliente
+   properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      cliente: 
+        type: object
+        description: objeto con los datos del cliente
+        required:
+          - clienteAlnova
+          - idNacionalidad
+          - idActividadEconomica
+          - nombre
+          - numeroFiscal
+          - registroNotarial
+          - domicilio
+          - contacto
+        properties:
+          idActividadEconomica:
+            type: integer
+            description: |-
+              Identificador de la actividad economica del cliente.
+              6:"EMPRESARIO INDIVIDUAL"
+            example: 1
+          idNacionalidad:
+            type: integer
+            description: |-
+              Identificador de la nacionalidad de la empresa o persona moral (juridica).
+              0 - OTRO 
+              1 - GUATEMALTECO 
+              2 - ANTILLANO
+              3 - ARGENTINO 
+              4 - BAHAMES 
+              5 - BARBADENSE 
+              20 - ESTADOUNIDENSE 
+              30 - PANAMENO 
+              40 - URUGUAYO 
+              310 - ARABIA SAUDITA 
+              410 - ISLAS MARSHALL 
+              510 - SOMALIA 
+              544 - ZIMBABUE 
+            example: 1
+          idNacionalidadGrupo: 
+            type: integer
+            description: |-
+              Identificador de la nacionalidad del grupo empresarial al que pertenece la empresa. 
+              0 - OTRO 
+              1 - GUATEMALTECO 
+              2 - ANTILLANO
+              3 - ARGENTINO 
+              4 - BAHAMES 
+              5 - BARBADENSE 
+              20 - ESTADOUNIDENSE 
+              30 - PANAMENO 
+              40 - URUGUAYO 
+              310 - ARABIA SAUDITA 
+              410 - ISLAS MARSHALL 
+              510 - SOMALIA 
+              544 - ZIMBABUE 
+            example: 1
+          nombre:
+            type: string
+            description: |-
+              Nombre oficial de la empresa o persona moral (juridica).  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "Sabritas S de RL de CV"
+          nombreGrupo:
+            type: string
+            description: |-
+              Nombre del grupo empresarial al que pertenece la empresa.  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "PepsCo"
+          numeroFiscal:
+            type: string
+            description: |-
+              Identificación Tributaria del cliente (NIT).  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "MABD970530A98"
+          numeroIdentificacionOficial:
+            type: string
+            description: |-
+              Parámetro que especifica otra identificación oficial del cliente moral.  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "50743333"
+          registroNotarial: 
+            type: object
+            description: |-
+              Objeto que agrupa los detalles notariales y de registro de la empresa.
+            required:
+              - folioEscrituraPoderes
+              - folioEscrituraConstitutiva
+              - fechaConstitucion
+              - poder
+              - constancia
+            properties:
+              folioEscrituraPoderes:
+                type: string
+                description: |-
+                  Folio de la escritura de poderes de la empresa. Similar al poder notarial, pero más detallada y formal.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "7676"
+              folioEscrituraConstitutiva:
+                type: string
+                description: |-
+                  Folio de la escritura constitutiva de la empresa. Es el documento fundamental que da origen legal a una empresa. Es una escritura pública que incluye los estatutos de la sociedad, el objeto social, el capital inicial, los accionistas, y la estructura directiva. También es emitida y registrada por un notario.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "43624"
+              fechaConstitucion:
+                type: string
+                description: |-
+                  Fecha de constitución de la empresa.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "09-07-1998"
+                format: date
+                pattern: "dd-mm-yyyy"
+              poder: 
+                type: object
+                description: |-
+                  Objeto que agrupa los detalles notariales y de registro de la empresa.
+                required:
+                  - idDepartamento
+                  - folio
+                  - fechaRegistro
+                properties:
+                  idDepartamento:
+                    type: integer
+                    description: |-
+                      Identificador del departamento donde se registró el poder notarial.
+                      1. ALTA VERAPAZ 
+                      2. BAJA VERAPAZ
+                      3. CHIMALTENANGO
+                      4. CHIQUIMULA
+                      5. EL PROGRESO 
+                      6. ESCUINTLA
+                      7. GUATEMALA
+                      8. HUEHUETENANGO
+                      9. IZABAL 
+                      10. JALAPA 
+                      11. JUTIAPA 
+                      12. PETEN 
+                      13. QUETZALTENANGO
+                      14. QUICHE 
+                      15. RETALHULEU
+                      16. SACATEPEQUEZ
+                      17. SAN MARCOS
+                      18. SANTA ROSA 
+                      19. SOLOLA 
+                      20. SUCHITEPEQUEZ
+                      21. TOTONICAPAN 
+                      22. ZACAPA 
+                    example: 22
+                  folio:
+                    type: string
+                    description: |-
+                      Folio del poder notarial de la empresa. Es el número asignado al documento que otorga facultades legales (poder) a una persona o varias (apoderados) para actuar en nombre de otra persona o empresa (poderdante).  
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "453"
+                  fechaRegistro:
+                    type: string
+                    description: |-
+                      Fecha de registro de los poderes notariales.
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "09-07-1998"
+                    format: date
+                    pattern: "dd-mm-yyyy"
+              constancia: 
+                type: object
+                description: |-
+                  Objeto que agrupa los detalles notariales y de registro de la empresa.
+                required:
+                  - idDepartamento
+                  - folio
+                  - fechaRegistro
+                properties:
+                  idDepartamento:
+                    type: integer
+                    description: |-
+                      Identificador del departamento donde se registró la constancia notarial.
+                      1. ALTA VERAPAZ 
+                      2. BAJA VERAPAZ
+                      3. CHIMALTENANGO
+                      4. CHIQUIMULA
+                      5. EL PROGRESO 
+                      6. ESCUINTLA
+                      7. GUATEMALA
+                      8. HUEHUETENANGO
+                      9. IZABAL 
+                      10. JALAPA 
+                      11. JUTIAPA 
+                      12. PETEN 
+                      13. QUETZALTENANGO
+                      14. QUICHE 
+                      15. RETALHULEU
+                      16. SACATEPEQUEZ
+                      17. SAN MARCOS
+                      18. SANTA ROSA 
+                      19. SOLOLA 
+                      20. SUCHITEPEQUEZ
+                      21. TOTONICAPAN 
+                      22. ZACAPA 
+                    example: 22
+                  folio:
+                    type: string
+                    description: |-
+                      Folio de la constancia notarial de la empresa. Esta constancia acreditan un hecho o un acto jurídico, como la legitimidad de un documento o la verificación de una situación jurídica.  
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "452"
+                  fechaRegistro:
+                    type: string
+                    description: |-
+                      Fecha de registro de la constancia notarial.
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "09-07-1998"
+                    format: date
+                    pattern: "dd-mm-yyyy"              
+          domicilio: 
+            type: object
+            required:
+              - departamento
+              - municipio
+              - colonia
+              - calle
+              - codigoPostal
+              - numeroExterior
+            properties:
+              departamento:
+                type: string
+                description: |-
+                  Valor correspondiente del departamento del domicilio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: COMAYAHUA
+              municipio:
+                type: string
+                description: |-
+                  Valor correspondiente del municipio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: CHOLOMA
+              colonia:
+                type: string
+                description: |-
+                  Valor correspondiente de la colonia del domicilio  del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "BANDERAS"
+              calle:
+                type: string
+                description: |-
+                  Valor correspondiente a la calle del domicilio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Madero"
+              numeroExterior:
+                type: string
+                description: |-
+                  Valor correspondiente al número exterior del domicilio del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29"
+              numeroInterior:
+                type: string
+                description: |-
+                  Valor correspondiente al número interior del domicilio del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "5"
+              codigoPostal:
+                type: string
+                description: |-
+                  Número de código postal en donde se encuentra el domicilio del cliente
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "04101"
+          contacto: 
+            type: object
+            description: Información de contacto del cliente moral.
+            required:
+              - telefono
+              - correoElectronico
+            properties:
+              correoElectronico:
+                type: string
+                description: |-
+                  Correo electronico (email) del cliente moral.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "mail@mail.com"
+              telefono:
+                type: string
+                description: |-
+                  Número de teléfono fijo o celular del cliente moral a 8 digitos.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29384752"
+              fax:
+                type: string
+                description: |-
+                  Número de fax del cliente moral.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "30384752"
+
+  responseClientesAlnovaPost:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - clienteAlnova
+        properties:
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+
+  requestClientesAlnovaPut:
+    type: object
+    required:
+      - usuario
+      - terminal
+      - cliente
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      cliente: 
+        type: object
+        description: objeto con los datos del cliente
+        required:
+          - clienteAlnova
+          - idActividadEconomica
+          - idNacionalidad
+          - nombre
+          - numeroFiscal
+          - fechaRegistro
+          - registroNotarial
+          - domicilio
+          - contacto
+        properties:
+          idActividadEconomica:
+            type: integer
+            description: |-
+              Identificador de la actividad economica del cliente.
+              6:"EMPRESARIO INDIVIDUAL"
+            example: 1
+          idNacionalidad:
+            type: integer
+            description: |-
+              Identificador de la nacionalidad de la empresa o persona moral (juridica).
+              0 - OTRO 
+              1 - GUATEMALTECO 
+              2 - ANTILLANO
+              3 - ARGENTINO 
+              4 - BAHAMES 
+              5 - BARBADENSE 
+              20 - ESTADOUNIDENSE 
+              30 - PANAMENO 
+              40 - URUGUAYO 
+              310 - ARABIA SAUDITA 
+              410 - ISLAS MARSHALL 
+              510 - SOMALIA 
+              544 - ZIMBABUE 
+              ----------------------
+              0 - OTRO 
+              1 - NACIONAL 
+              2 - EXTRANJERO 
+            example: 1
+          idNacionalidadGrupo: 
+            type: integer
+            description: |-   
+              Identificador de la nacionalidad del grupo empresarial al que pertenece la empresa. 
+              0 - OTRO 
+              1 - GUATEMALTECO 
+              2 - ANTILLANO
+              3 - ARGENTINO 
+              4 - BAHAMES 
+              5 - BARBADENSE 
+              20 - ESTADOUNIDENSE 
+              30 - PANAMENO 
+              40 - URUGUAYO 
+              310 - ARABIA SAUDITA 
+              410 - ISLAS MARSHALL 
+              510 - SOMALIA 
+              544 - ZIMBABUE 
+              ----------------------
+              0 - OTRO 
+              1 - NACIONAL 
+              2 - EXTRANJERO 
+            example: 1
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+          nombre:
+            type: string
+            description: |-
+              Nombre oficial de la empresa o persona moral (juridica).  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "Sabritas S de RL de CV"
+          nombreGrupo:
+            type: string
+            description: |-
+              Nombre del grupo empresarial al que pertenece la empresa.  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "PepsCo"
+          numeroFiscal:
+            type: string
+            description: |-
+              Identificación Tributaria del cliente (NIT).  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "MABD970530A98"
+          numeroIdentificacionOficial:
+            type: string
+            description: |-
+              Parámetro que especifica otra identificación oficial del cliente moral.  
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "50743333"
+          registroNotarial: 
+            type: object
+            description: |-
+              Objeto que agrupa los detalles notariales y de registro de la empresa.
+            required:
+              - folioEscrituraPoderes
+              - folioEscrituraConstitutiva
+              - fechaConstitucion
+              - poder
+              - constancia
+            properties:
+              folioEscrituraPoderes:
+                type: string
+                description: |-
+                  Folio de la escritura de poderes de la empresa. Similar al poder notarial, pero más detallada y formal.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "7676"
+              folioEscrituraConstitutiva:
+                type: string
+                description: |-
+                  Folio de la escritura constitutiva de la empresa. Es el documento fundamental que da origen legal a una empresa. Es una escritura pública que incluye los estatutos de la sociedad, el objeto social, el capital inicial, los accionistas, y la estructura directiva. También es emitida y registrada por un notario.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "43624"
+              fechaConstitucion:
+                type: string
+                description: |-
+                  Fecha de constitución de la empresa.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "09-07-1998"
+                format: date
+                pattern: "dd-mm-yyyy"
+              poder: 
+                type: object
+                description: |-
+                  Objeto que agrupa los detalles notariales y de registro de la empresa.
+                required:
+                  - idDepartamento
+                  - folio
+                  - fechaRegistro
+                properties:
+                  idDepartamento:
+                    type: integer
+                    description: |-
+                      Identificador del departamento donde se registró el poder notarial.
+                      1. ALTA VERAPAZ 
+                      2. BAJA VERAPAZ
+                      3. CHIMALTENANGO
+                      4. CHIQUIMULA
+                      5. EL PROGRESO 
+                      6. ESCUINTLA
+                      7. GUATEMALA
+                      8. HUEHUETENANGO
+                      9. IZABAL 
+                      10. JALAPA 
+                      11. JUTIAPA 
+                      12. PETEN 
+                      13. QUETZALTENANGO
+                      14. QUICHE 
+                      15. RETALHULEU
+                      16. SACATEPEQUEZ
+                      17. SAN MARCOS
+                      18. SANTA ROSA 
+                      19. SOLOLA 
+                      20. SUCHITEPEQUEZ
+                      21. TOTONICAPAN 
+                      22. ZACAPA 
+                    example: 22
+                  folio:
+                    type: string
+                    description: |-
+                      Folio del poder notarial de la empresa. Es el número asignado al documento que otorga facultades legales (poder) a una persona o varias (apoderados) para actuar en nombre de otra persona o empresa (poderdante).  
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "453"
+                  fechaRegistro:
+                    type: string
+                    description: |-
+                      Fecha de registro de los poderes notariales.
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "09-07-1998"
+                    format: date
+                    pattern: "dd-mm-yyyy"
+              constancia: 
+                type: object
+                description: |-
+                  Objeto que agrupa los detalles notariales y de registro de la empresa.
+                required:
+                  - idDepartamento
+                  - folio
+                  - fechaRegistro
+                properties:
+                  idDepartamento:
+                    type: integer
+                    description: |-
+                      Identificador del departamento donde se registró la constancia notarial.
+                      1. ALTA VERAPAZ 
+                      2. BAJA VERAPAZ
+                      3. CHIMALTENANGO
+                      4. CHIQUIMULA
+                      5. EL PROGRESO 
+                      6. ESCUINTLA
+                      7. GUATEMALA
+                      8. HUEHUETENANGO
+                      9. IZABAL 
+                      10. JALAPA 
+                      11. JUTIAPA 
+                      12. PETEN 
+                      13. QUETZALTENANGO
+                      14. QUICHE 
+                      15. RETALHULEU
+                      16. SACATEPEQUEZ
+                      17. SAN MARCOS
+                      18. SANTA ROSA 
+                      19. SOLOLA 
+                      20. SUCHITEPEQUEZ
+                      21. TOTONICAPAN 
+                      22. ZACAPA 
+                    example: 22
+                  folio:
+                    type: string
+                    description: |-
+                      Folio de la constancia notarial de la empresa. Esta constancia acreditan un hecho o un acto jurídico, como la legitimidad de un documento o la verificación de una situación jurídica.  
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "452"
+                  fechaRegistro:
+                    type: string
+                    description: |-
+                      Fecha de registro de la constancia notarial.
+                      `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "09-07-1998"
+                    format: date
+                    pattern: "dd-mm-yyyy"
+          domicilio: 
+            type: object
+            required:
+              - departamento
+              - municipio
+              - colonia
+              - calle
+              - codigoPostal
+              - numeroExterior
+            properties:
+              departamento:
+                type: string
+                description: |-
+                  Valor correspondiente del departamento del domicilio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: COMAYAHUA
+              municipio:
+                type: string
+                description: |-
+                  Valor correspondiente del municipio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: CHOLOMA
+              colonia:
+                type: string
+                description: |-
+                  Valor correspondiente de la colonia del domicilio  del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "BANDERAS"
+              calle:
+                type: string
+                description: |-
+                  Valor correspondiente a la calle del domicilio del cliente.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Madero"
+              numeroExterior:
+                type: string
+                description: |-
+                  Valor correspondiente al número exterior del domicilio del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29"
+              numeroInterior:
+                type: string
+                description: |-
+                  Valor correspondiente al número interior del domicilio del cliente.  
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "5"
+              codigoPostal:
+                type: string
+                description: |-
+                  Número de código postal en donde se encuentra el domicilio del cliente
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "04101"
+          contacto: 
+            type: object
+            description: Información de contacto del cliente moral.
+            required:
+              - telefono
+              - correoElectronico
+            properties:
+              correoElectronico:
+                type: string
+                description: |-
+                  Correo electronico (email) del cliente moral.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "mail@mail.com"
+              telefono:
+                type: string
+                description: |-
+                  Número de teléfono fijo o celular del cliente moral a 8 digitos.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29384752"
+              fax:
+                type: string
+                description: |-
+                  Número de fax del cliente moral.
+                  `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "30384752"   
+
+  responseClientesAlnovaPut: 
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  resquestClientesAlnovaDetallesBusquedas:
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova 
+    properties: 
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+
+  responseClientesAlnovaDetallesBusquedas: 
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación.
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación.
+        example: "202406232439576fd108c10Z05NOG"
+      resultado: 
+        type: object
+        description: objeto con los datos del cliente consultados
+        required:
+        - usuario
+        - clienteAlnova
+        - idNacionalidad
+        - idActividadEconomica
+        - nombre
+        - numeroFiscal
+        - sucursalGestora
+        - registroNotarial
+        - fechaRegistro 
+        - domicilio
+        - contacto
+        properties:
+              idActividadEconomica:
+                type: integer
+                description: |-
+                  Identificador de la actividad economica del cliente.
+                  6:"EMPRESARIO INDIVIDUAL"
+                example: 1
+              idNacionalidad:
+                type: integer
+                description: |-
+                  Identificador de la nacionalidad de la empresa o persona moral (juridica).
+                  0 - OTRO 
+                  1 - GUATEMALTECO 
+                  2 - ANTILLANO
+                  3 - ARGENTINO 
+                  4 - BAHAMES 
+                  5 - BARBADENSE 
+                  20 - ESTADOUNIDENSE 
+                  30 - PANAMENO 
+                  40 - URUGUAYO 
+                  310 - ARABIA SAUDITA 
+                  410 - ISLAS MARSHALL 
+                  510 - SOMALIA 
+                  544 - ZIMBABUE  
+                example: 1
+              idNacionalidadGrupo: 
+                type: integer
+                description: |-
+                  Identificador de la nacionalidad del grupo empresarial al que pertenece la empresa. 
+                  0 - OTRO 
+                  1 - GUATEMALTECO 
+                  2 - ANTILLANO
+                  3 - ARGENTINO 
+                  4 - BAHAMES 
+                  5 - BARBADENSE 
+                  20 - ESTADOUNIDENSE 
+                  30 - PANAMENO 
+                  40 - URUGUAYO 
+                  310 - ARABIA SAUDITA 
+                  410 - ISLAS MARSHALL 
+                  510 - SOMALIA 
+                  544 - ZIMBABUE 
+                example: 1
+              nombre:
+                type: string
+                description: |-
+                  Nombre oficial de la empresa o persona moral (juridica).  
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Sabritas S de RL de CV"
+              nombreGrupo:
+                type: string
+                description: |-
+                  Nombre del grupo empresarial al que pertenece la empresa.  
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "PepsCo"
+              numeroFiscal:
+                type: string
+                description: |-
+                  Identificación Tributaria del cliente (NIT).  
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "MABD970530A98"
+              numeroIdentificacionOficial:
+                type: string
+                description: |-
+                  Parámetro que especifica otra identificación oficial del cliente moral.  
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "50743333"
+              sucursalGestora: 
+                type: string
+                description: |-
+                  Parámetro que índica la sucursal gestora, es decir, la sucursal origen del cliente empresarial.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "191"
+              sucursalModificacion: 
+                type: string
+                description: |-
+                  Parámetro que índica la sucursal que actualiza la información del cliente empresarial.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "199"
+              fechaRegistro: 
+                type: string
+                description: Parámetro que índica la fecha del registro de la información  del cliente empresarial. 
+                example: "09-07-1998"
+                format: date
+                pattern: "dd-mm-yyyy"
+              fechaActualizacion: 
+                type: string
+                description: Parámetro que índica la fecha de actualización de la información del cliente empresarial. 
+                example: "09-07-1998"
+                format: date
+                pattern: "dd-mm-yyyy"
+              registroNotarial: 
+                type: object
+                description: |-
+                  Objeto que agrupa los detalles notariales y de registro de la empresa.
+                required:
+                  - folioEscrituraPoderes
+                  - folioEscrituraConstitutiva
+                  - fechaConstitucion
+                  - poder
+                  - constancia
+                properties:
+                  folioEscrituraPoderes:
+                    type: string
+                    description: |-
+                      Folio de la escritura de poderes de la empresa. Similar al poder notarial, pero más detallada y formal.  
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "7676"
+                  folioEscrituraConstitutiva:
+                    type: string
+                    description: |-
+                      Folio de la escritura constitutiva de la empresa. Es el documento fundamental que da origen legal a una empresa. Es una escritura pública que incluye los estatutos de la sociedad, el objeto social, el capital inicial, los accionistas, y la estructura directiva. También es emitida y registrada por un notario.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "43624"
+                  fechaConstitucion:
+                    type: string
+                    description: |-
+                      Fecha de constitución de la empresa.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "09-07-1998"
+                    format: date
+                    pattern: "dd-mm-yyyy"
+                  poder: 
+                    type: object
+                    description: |-
+                      Objeto que agrupa los detalles notariales y de registro de la empresa.
+                    required:
+                      - idDepartamento
+                      - folio
+                      - fechaRegistro
+                    properties:
+                      idDepartamento:
+                        type: integer
+                        description: |-
+                          Identificador del departamento donde se registró el poder notarial.
+                          1. ALTA VERAPAZ 
+                          2. BAJA VERAPAZ
+                          3. CHIMALTENANGO
+                          4. CHIQUIMULA
+                          5. EL PROGRESO 
+                          6. ESCUINTLA
+                          7. GUATEMALA
+                          8. HUEHUETENANGO
+                          9. IZABAL 
+                          10. JALAPA 
+                          11. JUTIAPA 
+                          12. PETEN 
+                          13. QUETZALTENANGO
+                          14. QUICHE 
+                          15. RETALHULEU
+                          16. SACATEPEQUEZ
+                          17. SAN MARCOS
+                          18. SANTA ROSA 
+                          19. SOLOLA 
+                          20. SUCHITEPEQUEZ
+                          21. TOTONICAPAN 
+                          22. ZACAPA 
+                        example: 22
+                      folio:
+                        type: string
+                        description: |-
+                          Folio del poder notarial de la empresa. Es el número asignado al documento que otorga facultades legales (poder) a una persona o varias (apoderados) para actuar en nombre de otra persona o empresa (poderdante).  
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "453"
+                      fechaRegistro:
+                        type: string
+                        description: |-
+                          Fecha de registro de los poderes notariales.
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "09-07-1998"
+                        format: date
+                        pattern: "dd-mm-yyyy"
+                  constancia: 
+                    type: object
+                    description: |-
+                      Objeto que agrupa los detalles notariales y de registro de la empresa.
+                    required:
+                      - idDepartamento
+                      - folio
+                      - fechaRegistro
+                    properties:
+                      idDepartamento:
+                        type: integer
+                        description: |-
+                          Identificador del departamento donde se registró la constancia notarial.
+                          1. ALTA VERAPAZ 
+                          2. BAJA VERAPAZ
+                          3. CHIMALTENANGO
+                          4. CHIQUIMULA
+                          5. EL PROGRESO 
+                          6. ESCUINTLA
+                          7. GUATEMALA
+                          8. HUEHUETENANGO
+                          9. IZABAL 
+                          10. JALAPA 
+                          11. JUTIAPA 
+                          12. PETEN 
+                          13. QUETZALTENANGO
+                          14. QUICHE 
+                          15. RETALHULEU
+                          16. SACATEPEQUEZ
+                          17. SAN MARCOS
+                          18. SANTA ROSA 
+                          19. SOLOLA 
+                          20. SUCHITEPEQUEZ
+                          21. TOTONICAPAN 
+                          22. ZACAPA 
+                        example: 22
+                      folio:
+                        type: string
+                        description: |-
+                          Folio de la constancia notarial de la empresa. Esta constancia acreditan un hecho o un acto jurídico, como la legitimidad de un documento o la verificación de una situación jurídica.  
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "452"
+                      fechaRegistro:
+                        type: string
+                        description: |-
+                          Fecha de registro de la constancia notarial.
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "09-07-1998"
+                        format: date
+                        pattern: "dd-mm-yyyy"
+              domicilio: 
+                type: object
+                required:
+                  - departamento
+                  - municipio
+                  - colonia
+                  - calle
+                  - codigoPostal
+                  - numeroExterior
+                properties:
+                  departamento:
+                    type: string
+                    description: |-
+                      Valor correspondiente del departamento del domicilio del cliente.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: COMAYAHUA
+                  municipio:
+                    type: string
+                    description: |-
+                      Valor correspondiente del municipio del cliente.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: CHOLOMA
+                  colonia:
+                    type: string
+                    description: |-
+                      Valor correspondiente de la colonia del domicilio  del cliente.  
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "BANDERAS"
+                  calle:
+                    type: string
+                    description: |-
+                      Valor correspondiente a la calle del domicilio del cliente.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "Madero"
+                  numeroExterior:
+                    type: string
+                    description: |-
+                      Valor correspondiente al número exterior del domicilio del cliente.  
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "29"
+                  numeroInterior:
+                    type: string
+                    description: |-
+                      Valor correspondiente al número interior del domicilio del cliente.  
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "5"
+                  codigoPostal:
+                    type: string
+                    description: |-
+                      Número de código postal en donde se encuentra el domicilio del cliente
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "04101"
+              contacto: 
+                type: object
+                description: Información de contacto del cliente moral.
+                required:
+                  - telefono
+                  - correoElectronico
+                properties:
+                  correoElectronico:
+                    type: string
+                    description: |-
+                      Correo electronico (email) del cliente moral.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "mail@mail.com"
+                  telefono:
+                    type: string
+                    description: |-
+                      Número de teléfono fijo o celular del cliente moral a 8 digitos.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "29384752"
+                  fax:
+                    type: string
+                    description: |-
+                      Número de fax del cliente moral.
+                      `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                    example: "30384752"
+
+  requestClientesAlnovaDatosComplementariosPost:
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - idTipoEntidad
+      - idPaisConstitucion
+      - nombreComercial
+      - proveedorEstado
+      - enTramite
+      - bolsaValores
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      idTipoEntidad:
+        type: integer
+        description: |-
+          Identificador del tipo de entidad.         
+        example: 1
+      idTipoSociedad:
+        type: integer
+        description: |-
+          Identificador del tipo de sociedad.         
+        example: 1
+      idPaisConstitucion:
+        type: integer
+        description: |-
+          Identificador del pais de constitucion de la empresa o persona moral (juridica).
+        example: 1
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      nombreComercial:
+        type: string
+        description: |-
+          Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: Sabritas
+      otroTipoSociedad:
+        type: string
+        description: |-
+          Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+        example: "ejemplo"
+      sitioWeb:
+        type: string
+        description: |-
+          Sitio web del cliente.
+        example: "www.sitio.com"
+      proveedorEstado:
+        type: boolean
+        description: Campo que indica si el cliente es un proveedor es decir si es una empresa que le vende artículos o servicios al estado.
+        example: false
+      enTramite: 
+        type: boolean
+        description: Parámetro que índica si el cliente esta en proceso (papeleo) previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo. 
+        example: true
+      bolsaValores:
+        type: object    
+        description: Objeto para dar de alta direcciones del cliente.
+        required:
+          - cotiza
+        properties:
+          cotiza:
+            type: boolean
+            description: |-
+              Indicador de si la compañía cotiza en la bolsa de valores.
+            example: true
+          nombre:
+            type: string
+            description: |-
+              Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: NASDAQ
+          simboloBursatil:
+            type: string
+            description: |-
+              Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: AAPL
+      domicilio:
+        type: object
+        description: Objeto con los datos del domicilio alternativo o secundario del cliente.
+        required:
+          - idZona
+          - idPais
+          - departamento
+          - municipio
+          - colonia
+          - calle
+          - numeroExterior
+          - codigoPostal
+        properties:   
+          idPais:
+            type: integer
+            description: |-
+              Identificador que indica el país de la direccion.
+            example: 1          
+          idZona:
+            type: integer
+            description: |-
+              Identificador de la zona donde se encuentra la direccion.
+            example: 2            
+          departamento:
+            type: string
+            description: |-
+              Departamento (estado o provincia) de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: COLON
+          municipio:
+            type: string
+            description: |-
+              Municipio (ciudad o localidad) de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: CHOLOMA
+          colonia:
+            type: string
+            description: |-
+              Colonia o barrio de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: BANDERAS
+          calle:
+            type: string
+            description: |-
+              Nombre de la calle de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "Los girasoles 2da sur"
+          numeroInterior:
+            type: string
+            description: |-
+              Número interior de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "2A335F"
+          numeroExterior:
+            type: string
+            description: |-
+              Número exterior de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "BD752"
+          codigoPostal:
+            type: string
+            description: |-
+              Código postal de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "34523"
+      contacto: 
+        type: object
+        description: Información de contacto del cliente moral.
+        properties:
+          telefono:
+            type: string
+            description: |-
+              Número de teléfono fijo o celular del cliente moral a 8 digitos.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "29384752"
+          telefonoAdicional:
+            type: string
+            description: |-
+              Número de teléfono fijo o celular adicional del cliente moral a 8 digitos.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "29384752"
+
+  responseClientesAlnovaDatosComplementariosPost: 
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestClientesAlnovaDatosComplementariosPut:
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - idTipoEntidad
+      - idPaisConstitucion
+      - nombreComercial
+      - proveedorEstado
+      - enTramite
+      - bolsaValores
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      idTipoEntidad:
+        type: integer
+        description: |-
+          Identificador del tipo de entidad.         
+        example: 1
+      idTipoSociedad:
+        type: integer
+        description: |-
+          Identificador del tipo de sociedad.         
+        example: 1
+      idPaisConstitucion:
+        type: integer
+        description: |-
+          Identificador del pais de constitucion de la empresa o persona moral (juridica).
+        example: 1
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      nombreComercial:
+        type: string
+        description: |-
+          Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: Sabritas
+      otroTipoSociedad:
+        type: string
+        description: |-
+          Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+        example: "ejemplo"
+      sitioWeb:
+        type: string
+        description: |-
+          Sitio web del cliente.
+        example: "www.sitio.com"
+      proveedorEstado:
+        type: boolean
+        description: Campo que indica si el cliente es un proveedor es decir si es una empresa que le vende artículos o servicios al estado.
+        example: false
+      enTramite: 
+        type: boolean
+        description: Parámetro que índica si el cliente esta en proceso (papeleo) previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo. 
+        example: true
+      bolsaValores:
+        type: object    
+        description: Objeto para dar de alta direcciones del cliente.
+        required:
+          - cotiza
+        properties:
+          cotiza:
+            type: boolean
+            description: |-
+              Indicador de si la compañía cotiza en la bolsa de valores.
+            example: true
+          nombre:
+            type: string
+            description: |-
+              Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: NASDAQ
+          simboloBursatil:
+            type: string
+            description: |-
+              Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: AAPL
+      domicilio:
+        type: object
+        description: Objeto con los datos del domicilio alternativo o secundario del cliente.
+        required:
+          - idZona
+          - idPais
+          - departamento
+          - municipio
+          - colonia
+          - calle
+          - numeroExterior
+          - codigoPostal
+        properties:   
+          idPais:
+            type: integer
+            description: |-
+              Identificador que indica el país de la direccion.
+            example: 1          
+          idZona:
+            type: integer
+            description: |-
+              Identificador de la zona donde se encuentra la direccion.
+            example: 2            
+          departamento:
+            type: string
+            description: |-
+              Departamento (estado o provincia) de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: COLON
+          municipio:
+            type: string
+            description: |-
+              Municipio (ciudad o localidad) de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: CHOLOMA
+          colonia:
+            type: string
+            description: |-
+              Colonia o barrio de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: BANDERAS
+          calle:
+            type: string
+            description: |-
+              Nombre de la calle de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "Los girasoles 2da sur"
+          numeroInterior:
+            type: string
+            description: |-
+              Número interior de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "2A335F"
+          numeroExterior:
+            type: string
+            description: |-
+              Número exterior de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "BD752"
+          codigoPostal:
+            type: string
+            description: |-
+              Código postal de la direccion.
+              `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "34523"
+      contacto: 
+        type: object
+        description: Información de contacto del cliente moral.
+        properties:
+          telefono:
+            type: string
+            description: |-
+              Número de teléfono fijo o celular del cliente moral a 8 digitos.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "29384752"
+          telefonoAdicional:
+            type: string
+            description: |-
+              Número de teléfono fijo o celular adicional del cliente moral a 8 digitos.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "29384752"
+
+  responseClientesAlnovaDatosComplementariosPut: 
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestClientesAlnovaDatosComplementariosBusquedasPost: 
+   required:
+      - usuario
+      - terminal
+      - clienteAlnova
+   properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+
+  responseClientesAlnovaDatosComplementariosBusquedasPost: 
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado: 
+        type: object
+        description: Objeto que contiene la información necesaria para darle mantenimiento a los datos complementarios para la apertura de cuenta del cliente empresarial.
+        required:
+          - clienteAlnova
+          - idTipoEntidad
+          - idPaisConstitucion
+          - nombreComercial
+          - proveedorEstado
+          - enTramite
+          - fechaConstitucion
+          - bolsaValores
+        properties:
+          idTipoEntidad:
+            type: integer
+            description: |-
+              Identificador del tipo de entidad.         
+            example: 1
+          idTipoSociedad:
+            type: integer
+            description: |-
+              Identificador del tipo de sociedad.         
+            example: 1
+          idPaisConstitucion:
+            type: integer
+            description: |-
+              Identificador del pais de constitucion de la empresa o persona moral (juridica).
+            example: 1
+          nombreComercial:
+            type: string
+            description: |-
+              Nombre comercial por lo regular nombre corto de la empresa. Es el nombre bajo el cual la compañía opera públicamente y puede ser diferente del nombre legal.
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: Sabritas
+          otroTipoSociedad:
+            type: string
+            description: |-
+              Especifica un tipo de sociedad distinto a los tipos predefinidos en el sistema. Este campo se utiliza cuando el tipo de sociedad no encaja en ninguna de las categorías.
+            example: "ejemplo"
+          sitioWeb:
+            type: string
+            description: |-
+              Sitio web del cliente.
+            example: "www.sitio.com"
+          proveedorEstado:
+            type: boolean
+            description: Campo que indica si el cliente es un proveedor es decir si es una empresa que le vende artículos o servicios al estado.
+            example: false
+          enTramite: 
+            type: boolean
+            description: Parámetro que índica si el cliente esta en proceso (papeleo) previo a que se dé de alta en el portal. Si lo esta debe ser true, si por el contrario no lo esta, es porque ya terminó su proceso de papeleo. 
+            example: true
+          bolsaValores:
+            type: object    
+            description: Objeto para dar de alta direcciones del cliente.
+            required:
+              - cotiza
+            properties:
+              cotiza:
+                type: boolean
+                description: |-
+                  Indicador de si la compañía cotiza en la bolsa de valores.
+                example: true
+              nombre:
+                type: string
+                description: |-
+                  Parametro que indica el nombre de la bolsa de valores en la que cotiza la compañía. 
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: NASDAQ
+              simboloBursatil:
+                type: string
+                description: |-
+                  Parametro que indica el símbolo bursátil de la compañía. Este es el identificador único con el que la compañía cotiza en la bolsa de valores. 
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: AAPL
+          domicilio:
+            type: object
+            description: Objeto con los datos del domicilio alternativo o secundario del cliente.
+            required:
+              - idZona
+              - pais
+              - departamento
+              - municipio
+              - colonia
+              - calle
+              - numeroExterior
+              - codigoPostal
+            properties:   
+              idPais:
+                type: integer
+                description: |-
+                  Identificador que indica el país de la direccion.
+                example: 1             
+              idZona:
+                type: integer
+                description: |-
+                  Identificador de la zona donde se encuentra la direccion.
+                example: 2
+              departamento:
+                type: string
+                description: |-
+                  Departamento (estado o provincia) de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: COLON
+              municipio:
+                type: string
+                description: |-
+                  Municipio (ciudad o localidad) de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: CHOLOMA
+              colonia:
+                type: string
+                description: |-
+                  Colonia o barrio de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: BANDERAS
+              calle:
+                type: string
+                description: |-
+                  Nombre de la calle de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "Los girasoles 2da sur"
+              numeroInterior:
+                type: string
+                description: |-
+                  Número interior de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "2A335F"
+              numeroExterior:
+                type: string
+                description: |-
+                  Número exterior de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "BD752"
+              codigoPostal:
+                type: string
+                description: |-
+                  Código postal de la direccion.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "34523"
+          contacto: 
+            type: object
+            description: Información de contacto del cliente moral.
+            properties:
+              telefono:
+                type: string
+                description: |-
+                  Número de teléfono fijo o celular del cliente moral a 8 digitos.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29384752"
+              telefonoAdicional:
+                type: string
+                description: |-
+                  Número de teléfono fijo o celular adicional del cliente moral a 8 digitos.
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "29384752"
+
+  requestClientesAlnovaBusquedas:
+    type: object
+    description: Objeto con datos necesario para la consulta de información.
+    required:
+      - usuario
+      - terminal
+      - numeroFiscal
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      numeroFiscal:
+        type: string
+        description: |-
+          Identificación Tributaria del cliente.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "MABD970530A98"
+
+  responseClientesAlnovaBusquedas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación.
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación.
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - clientes
+        description: Lista de clientes registrados
+        properties:
+          clientes:
+            type: array
+            description: Arreglo que contiene una lista con clientes registrados.
+            items:
+              type:  object
+              required:
+                - idTipoIdentificacion
+                - clienteAlnova
+                - nombre
+                - domicilio
+              properties:
+                idTipoIdentificacion:
+                  type: integer
+                  description: Identificador del tipo de identificación del cliente.
+                  example: 3
+                clienteAlnova:
+                  type: string
+                  description: |-
+                    Identificador alnova asignado al cliente moral (8 digitos).
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "00537642"
+                nombre:
+                  type: string
+                  description: |-
+                    Valor que corresponde al nombre o razon social del cliente.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "MONEY GRAM GUATEMALA"
+                otroIdentificacion:
+                  type: string
+                  description: |-
+                    Especifica otra identificación oficial del cliente.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "50743333"
+                domicilio:
+                  type: object
+                  required:
+                    - departamento
+                    - municipio
+                    - colonia
+                    - calle
+                    - numeroExterior
+                    - codigoPostal
+                  description: Objeto con los datos del domicilio del cliente.
+                  properties:
+                    departamento:
+                      type: string
+                      description: |-
+                        Departamento (estado o provincia) del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "COVIAS"
+                    municipio:
+                      type: string
+                      description: |-
+                        Municipio (ciudad o localidad) del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "CHOLOMA"
+                    colonia:
+                      type: string
+                      description: |-
+                        Colonia o barrio del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "BANDERAS"
+                    calle:
+                      type: string
+                      description: |-
+                        Nombre de la calle del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "Los girasoles 2da sur"
+                    numeroExterior:
+                      type: string
+                      description: |-
+                        Número exterior del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "018"
+                    numeroInterior:
+                      type: string
+                      description: |-
+                        Número interior del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "0102"              
+                    codigoPostal:
+                      type: string
+                      description: |-
+                        Código postal del domicilio.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "01009"
+        
+  error400: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida."
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#400. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.400001" 
+      detalles: 
+        type: array 
+        items: 
+          type: string 
+          description: Lista de errores 
+          example: "Parametros incorrectos."
+
+
+  error401: 
+    type: object 
+    properties: 
+      codigo: 
+        type: string 
+        description: Entrada incorrecta. 
+        example: "401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error. 
+        example: "No estas autorizado, favor de validar." 
+      folio: 
+        type: string 
+        description: Número de folio de la operación. 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error. 
+        example: "https://baz-developer.bancoazteca.com.mx/info#401. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.401001" 
+      detalles: 
+        type: array 
+        description: Lista de detalles de errores. 
+        items: 
+          type: string 
+          example: "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo."
+
+
+  error404: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Información no encontrada, favor de validar." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#404. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.404001" 
+      detalles: 
+        type: array 
+        items: 
+          type: string 
+          description: Lista de errores 
+          example: "No se obtuvo información relacionada a la consulta."
+
+
+  error500: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Ocurrio algo inesperado." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#500. Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Clientes-Morales.500001" 
+      detalles: 
+        type: array 
+        items: 
+          type: string 
+          description: Lista de errores 
+          example: "Error interno del servidor."
+
+
+  summary:
+    type: object
+    properties:
+      api-name:
+        type: string
+        description: API Gestion cliente Alnova, esta api cumple la necesidad de gestionar el cliente alnova el cual sirve como un identificador del cliente dentro del core bancario de alnova.
+        example: "API Gestion Clientes Morales."
+      clientes-alnova-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Recurso que realiza la creación del cliente alnova mediante la información de un cliente de tipo moral. 
+            example: "Alta del cliente alnova."
+      clientes-alnova-put: 
+        type: object
+        properties: 
+          displayName:    
+            type: string
+            description: Recurso que realiza la actualización del cliente alnova mediante la información del cliente de tipo moral ya registrado. 
+            example: "Actualización del cliente alnova."
+      cliente-alnova-busquedas-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Recurso que realiza la consulta del cliente alnova de tipo moral
+            example: "Consulta del cliente alnova."
+      clientes-alnova-datos-complementarios-busquedas-post: 
+        type: object
+        properties: 
+          displayName:  
+            type: string
+            description: Recurso que realiza la consulta de los datos complementarios del cliente alnova de tipo moral. 
+            example: "Búsqueda de datos complementarios de la cuenta del cliente moral."
+      clientes-alnova-datos-complementarios-put: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que realiza la actualización de los datos complementarios del cliente alnova de tipo moral. 
+            example: "Actualización de los datos complemenatrios de la cuenta del cliente."
+      clientes-alnova-direcciones-alternativas-post: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que realiza la alta de la dirección secundaria del cliente moral. 
+            example: "Alta de direcciones alternativas del cliente moral."
+      clientes-alnova-direcciones-alternativas-busquedas-post: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que realiza la búsqueda de la dirección secundaria del cliente moral. 
+            example: "Búsqueda de direcciones alternativas del cliente moral."
+      clientes-alnova-numero-fiscal-busquedas-post: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que realiza la búsqueda del cliente alnova a tráves del número fiscal. 
+            example: "Búsqueda del cliente alnova a tráves del número fiscal."

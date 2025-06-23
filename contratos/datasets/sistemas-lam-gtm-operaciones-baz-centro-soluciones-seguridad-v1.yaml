@@ -1,0 +1,172 @@
+swagger: '2.0'
+
+info:
+  version: "1.0"
+  title: API Seguridad LAM Guatemala
+  description: |
+    API de seguridad para el cifrado y decifrado de datos sensibles
+host: dev-api.bancoazteca.com.mx:8080
+
+basePath: /sistemas-lam/gtm/operaciones-baz/centro-soluciones/seguridad/v1
+
+schemes:
+  - https
+  
+securityDefinitions:
+  Bearer:
+    description: >
+      Para acceder a la API se debe pasar un token válido en todas las
+      consultas. La siguiente sintaxis se debe utilizar en el encabezado
+      'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    name: Authorization
+    type: apiKey
+    in: header
+    
+security:
+  - Bearer: []
+  
+paths:
+  /aplicaciones/llaves:
+    get:
+      description: Genera token y llaves asimétricas para el cifrado y descifrado de datos sensibles
+      tags:
+        - Llaves asimétricas
+      produces:
+        - application/json
+      responses:
+        200:
+          description: Ok
+          schema:
+            $ref: '#/definitions/respuestaAsimetricas'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "LAROGV2HZH20H8P0D1SY6QD2BF01A",
+                "resultado": {
+                  "idAcceso": "5d48bcb58e860444c3cbcc8742345",
+                  "accesoPublico": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC0yEoiMglEQQGXd2PGe3J/5jEBzgUMcmQgq5XkHrAuQ+VcZrziXfhm4SivIOVDDGnYoMMgoPSkc18A4S2FcjX4cn9C0CpwVIxX6GKcM5m3D4sTZQsFWXZQrsAZWhV4DNDpNy1KQBaTQ9iSFLLrY7S7hC1dkSxANq6ej9+VjBqzFwIDAQAB",
+                  "accesoPrivado": "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBALTISiIyCURBAZd3Y8Z7cn/mMQHOBQxyZCCrleQesC5D5VxmvOJd+GbhKK8g5UMMadigwyCg9KRzXwDhLYVyNfhyf0LQKnBUjFfoYpwzmbcPixNlCwVZdlCuwBlaFXgM0Ok3LUpAFpND2JIUsutjtLuELV2RLEA2rp6P35WMGrMXAgMBAAECgYBzhExCn4BmWbd/pq1dxcH7UgbcpV16f5nVem7UDnv7hC0KJyfo6azxaEyL41Q7zLHR15/3uIG6l3IMaNain8E1xk7gzI/Wbaa9ifQ5KXqYMrteRh+vkVt7xc/ePfv72xeq8Qdy+49iX1Xl5Ba7eoKm5Ka1i6108Dyb5IMfKmg5mQJBANuRqN+ym+0WqYBjN3qGoaJdsFP6LTS4Ax/LHRe4qQe+peE73yDPZ/+vWMKgrIAv/B8qTyoCoRzFVw6WS/cMg8MCQQDSxySVKhhWI9/CbkdsqvqYCgdOL2sC7/iwGTe3bxTyk21ogAm3IE1UlEtPx/lAohN17F6DaVEQD0P9PgqNcsIdAkEAhR/YauDI50PBO2Vsgq5UG7SALzpU5EzZIBKvLe25FkgCHQCG9UarQHvY7hAq5oGxdFfbrZXwhxgjA2Ye4sfErwJAcVWhJw+ubEr32wz/HMBG5I+n4/N9P+QWvWGh4uE4y0JYdvM5xhz5V7wxTqHBNW6wthy1qUVs0AzVSwscE3icRQJBALy9QCFc7spNHgqz6ACZ1nJM1z8c/h4MHWYYYlCWLe5r5T7dO3GG3yeAAG2qzVZjnMQp5Jq9Qq3UWTXveXVD0KY=",
+                  "accesoSimetrico": "jilUCZBQp8uow2zNMHKMYp7Twzx05pk6EjwTssx+3lQ=",
+                  "codigoAutentificacionHash": "Bs3lnFX48TYlPQcAyMHl2BFkmbz5G0o9SJz5OT43DZpkGpivFGhXi6HN5P1hGCz5P7rUu+QTpcR96Z6gy2k/qg=="
+                }
+              }
+
+        500:
+          description: Problema interno en el servidor
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Operaciones-Baz-Seguridad.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202506232439576fd108c10Z05NOG",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+      security:
+        - Bearer: []              
+
+definitions:
+
+
+  respuestaAsimetricas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Número de folio de la operación
+        example: "LAROGV2HZH20H8P0D1SY6QD2BF01A"
+      resultado:
+        type: object
+        required:
+          - idAcceso
+          - accesoPublico
+          - accesoPrivado
+          - accesoSimetrico
+          - codigoAutentificacionHash
+        properties:
+          idAcceso:
+            type: string
+            description: Identificador de acceso generado
+            example: "5d48bcb58e860444c3cbcc8742345"
+          accesoPublico:
+            type: string
+            description: |-
+              Llave publica para cifrar
+            example: "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC0yEoiMglEQQGXd2PGe3J/5jEBzgUMcmQgq5XkHrAuQ+VcZrziXfhm4SivIOVDDGnYoMMgoPSkc18A4S2FcjX4cn9C0CpwVIxX6GKcM5m3D4sTZQsFWXZQrsAZWhV4DNDpNy1KQBaTQ9iSFLLrY7S7hC1dkSxANq6ej9+VjBqzFwIDAQAB"
+          accesoPrivado:
+            type: string
+            description: |-
+              Llave privada para descifrar
+            example: "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBALTISiIyCURBAZd3Y8Z7cn/mMQHOBQxyZCCrleQesC5D5VxmvOJd+GbhKK8g5UMMadigwyCg9KRzXwDhLYVyNfhyf0LQKnBUjFfoYpwzmbcPixNlCwVZdlCuwBlaFXgM0Ok3LUpAFpND2JIUsutjtLuELV2RLEA2rp6P35WMGrMXAgMBAAECgYBzhExCn4BmWbd/pq1dxcH7UgbcpV16f5nVem7UDnv7hC0KJyfo6azxaEyL41Q7zLHR15/3uIG6l3IMaNain8E1xk7gzI/Wbaa9ifQ5KXqYMrteRh+vkVt7xc/ePfv72xeq8Qdy+49iX1Xl5Ba7eoKm5Ka1i6108Dyb5IMfKmg5mQJBANuRqN+ym+0WqYBjN3qGoaJdsFP6LTS4Ax/LHRe4qQe+peE73yDPZ/+vWMKgrIAv/B8qTyoCoRzFVw6WS/cMg8MCQQDSxySVKhhWI9/CbkdsqvqYCgdOL2sC7/iwGTe3bxTyk21ogAm3IE1UlEtPx/lAohN17F6DaVEQD0P9PgqNcsIdAkEAhR/YauDI50PBO2Vsgq5UG7SALzpU5EzZIBKvLe25FkgCHQCG9UarQHvY7hAq5oGxdFfbrZXwhxgjA2Ye4sfErwJAcVWhJw+ubEr32wz/HMBG5I+n4/N9P+QWvWGh4uE4y0JYdvM5xhz5V7wxTqHBNW6wthy1qUVs0AzVSwscE3icRQJBALy9QCFc7spNHgqz6ACZ1nJM1z8c/h4MHWYYYlCWLe5r5T7dO3GG3yeAAG2qzVZjnMQp5Jq9Qq3UWTXveXVD0KY="
+          accesoSimetrico:
+            type: string
+            description: "Llave  para cifrar Simétrico"
+            example: "jilUCZBQp8uow2zNMHKMYp7Twzx05pk6EjwTssx+3lQ="
+          codigoAutentificacionHash:
+            type: string
+            description: |-
+              Llave  para cifrar Simétrico
+            example: "Bs3lnFX48TYlPQcAyMHl2BFkmbz5G0o9SJz5OT43DZpkGpivFGhXi6HN5P1hGCz5P7rUu+QTpcR96Z6gy2k/qg=="
+
+
+  error500:
+      type: object
+      required:
+        - codigo
+        - mensaje
+        - folio
+        - info
+        - detalles
+      properties: 
+        codigo: 
+          type: string
+          description: Código del error
+          example: "500.Sistemas-Lam-Gtm-Operaciones-Baz-Centro-Soluciones-Seguridad.500001"
+        mensaje: 
+          type: string
+          description: Descripción del error
+          example: "Ocurrio algo inesperado."
+        folio: 
+          type: string
+          description: Numero de folio de la operación
+          example: "202506232439576fd108c10Z05NOG"
+        info: 
+          type: string
+          description: Rutas de ayuda para atender el error
+          example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Operaciones-Baz-Centro-Soluciones-Seguridad.500004"
+        detalles: 
+          type: array
+          items:
+            type: string
+            description: Lista de errores
+            example: "Error interno del servidor."
+
+            
+  summary:
+    type: object
+    properties:
+      api-name:
+        type: string
+        description: API de seguridad de datos sensibles
+        example: 'API de seguridad de datos sensibles'
+      aplicaciones-llaves-get:
+        type: object
+        properties:
+          displayName: 
+            type: string
+            description: Genera token y llaves asimétricas para el cifrado y descifrado de datos sensibles
+            example: 'API de seguridad'

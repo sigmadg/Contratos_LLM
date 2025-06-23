@@ -1,0 +1,1761 @@
+swagger: '2.0'
+info:
+  version: "0.0.1"
+  title: API Gestión Cuentas.
+  description: API que se encarga de realizar la gestión de cuentas.
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /sistemas-lam/gtm/captacion/bea/apertura-cuentas/gestion-cuentas/v1
+
+schemes:
+- https
+produces:
+- application/json
+consumes:
+- application/json
+securityDefinitions:
+  Bearer:
+    description: >
+      Para acceder a la API se debe pasar un token válido en todas las consultas.
+      La siguiente sintaxis se debe utilizar en el encabezado 'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+
+paths:
+
+  /cuentas:
+    post:
+      summary: Apertura de cuenta del cliente.
+      description: Recurso que se utiliza para realizar el registro de la cuenta del cliente empresarial.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: '#/definitions/request-cliente-apertura-cliente-post'
+      responses:
+        201:
+          description: Elemento creado.
+          schema:
+            $ref: "#/definitions/respuesta-apertura-cuenta-post"
+          examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "cuenta": {
+                      "sucursal": "0355",
+                      "numero": "0100219895"
+                    }
+                  }
+                }
+        400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+        401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+                  ]
+                }
+        500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+    put:
+      summary: Actualizacion de los datos de cuenta del cliente.
+      description: Recurso que se utiliza para realizar actualizacion de la cuenta del cliente empresarial.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: '#/definitions/request-cliente-apertura-cliente-put'
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/respuesta-vacia"
+          examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+        400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+        401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+                  ]
+                }
+        500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+  /cuentas/busquedas:
+    post:
+      summary: Consulta de los datos de cuenta del cliente.
+      description: Recurso que se utiliza para consultar la informacion de la cuenta del cliente empresarial.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: '#/definitions/requestCuentasBusqueda'
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/response-cuenta-busquedas-nit-post"
+          examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "idProducto": 1,
+                    "idClasificacionCuenta": 1,
+                    "usuario": "XA1",
+                    "otraClasificacionCuenta": "Otros",
+                    "cantidadEmpleados": 1234,
+                    "codigoDivisa": "GTQ",
+                    "correspondenciaOficinaCentral": true,
+                    "cuentaInicial": true,
+                    "ingresos": {
+                      "ids": [
+                        1
+                      ],
+                      "otraDescripcion": "Otros"
+                    },
+                    "procedenciasRecursos": {
+                      "ids": [
+                        1
+                      ],
+                      "otraDescripcion": "Otros"
+                    },
+                    "usoCuenta": {
+                      "ids": [
+                        1
+                      ],
+                      "otraDescripcion": "Otros"
+                    },
+                    "periodicidadPagos": {
+                      "ids": [
+                        2
+                      ]
+                    },
+                    "operaciones": [
+                      {
+                        "id": 1,
+                        "idRangoTransaccion": 1,
+                        "idRangoImporte": 3
+                      }
+                    ]
+                  }
+                }
+              
+        400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+        401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+                  ]
+                }
+        404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+        500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+  /cuentas/numero-fiscal/busquedas:
+    post:
+      summary: Consulta las cuentas del cliente.
+      description: Recurso que se utiliza para consultar las cuentas del cliente empresarial.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: '#/definitions/requestCuentasBusquedaNIT'
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responseCuentas"
+          #examples:
+              #application/json: |-              
+        400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+        401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+        404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+        500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+  /cuentas/movimientos/busquedas:
+    post:
+      summary: Consulta de movimientos.
+      description: Recurso que se utiliza para consultar los movimientos por periodo, rango de montos y tipos de operación.
+      tags:
+        - Movimientos
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: x-id-acceso
+          in: header
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: "202406232439576fd108c10Z05NOG"
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: Parametros de entrada.
+          schema:
+            $ref: '#/definitions/requestConsultaMovimientos'
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseConsultaMovimientos'
+          examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "movimientos": [
+                      {
+                        "numeroOperacion": "0000234567",
+                        "tipoOperacion": "Tranferencia ACH",
+                        "monto": "1.00",
+                        "saldoDisponible": "10.00",
+                        "concepto": "Pago a trabajadores",
+                        "codigoDivisa": "GTQ",
+                        "debito": true,
+                        "fechaHoraOperacion": "31-05-2024 12:10:25"
+                      }
+                    ],
+                    "paginacion": {
+                      "totalPaginas": 2,
+                      "totalRegistrosPorPagina": 15,
+                      "totalRegistros": 30,
+                      "pagina": 1
+                    }
+                  }
+                }
+        400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+        401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+                  ]
+                }
+        404:
+            description: Recurso no encontrado.
+            schema:
+              $ref: "#/definitions/error404"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404002",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+        500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+  
+definitions:
+
+
+  respuesta-apertura-cuenta-post:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - cuenta
+        properties:
+          cuenta:
+            type: object
+            required:
+              - sucursal
+              - numero
+            properties:
+              sucursal:
+                type: string
+                description: |-
+                  Numero de la sucursal gestora a la cual está asignado el cliente
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "0355"
+              numero:
+                type: string
+                description: |-
+                  Número de cuenta del cliente
+                  `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                example: "0100219895"
+
+
+  respuesta-vacia:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+
+  requestCuentasBusquedaNIT:
+    type: object
+    description: Objeto filtro para consultar las cuentas del clientes.
+    required:
+      - numeroFiscal
+      - idEstatus
+      - numeroPagina
+      - registrosPagina
+    properties:
+      idEstatus:
+        type: integer
+        description: |-
+          Identificador que contiene el estatus de cuenta.
+          0: Todos
+          1: En proceso
+          2: Activa
+        example: 1
+      numeroFiscal:
+        type: string
+        description: |-
+          Número de Identificacion Tributaria (NIT).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03550100218885"
+      numeroPagina:
+          type: integer
+          description: Número de pagina solicitado
+          example: 1
+      registrosPagina:
+        type: integer
+        description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+        example: 15
+
+
+  requestCuentasBusqueda:
+      type: object
+      description: Objeto filtro para consultar clientes en el proceso BEA onboarding
+      required:
+        - cuenta
+      properties:
+        cuenta:
+          type: object
+          required:
+            - sucursal
+            - numero
+          properties:
+            sucursal:
+              type: string
+              description: |-
+                Numero de la sucursal gestora a la cual está asignado el cliente
+                `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "0355"
+            numero:
+              type: string
+              description: |-
+                Número de cuenta del cliente
+                `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+              example: "0100219895"
+
+
+  response-cuenta-busquedas-nit-post:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        description: Parámetros necesarios para el registro de la apertura de cuenta 
+        required:
+          - idProducto
+          - idClasificacionCuenta
+          - usuario
+          - ingresos
+          - procedenciasRecursos
+          - otraClasificacionCuenta
+          - cantidadEmpleados
+          - codigoDivisa
+          - correspondenciaOficinaCentral
+          - cuentaInicial
+          - usoCuenta
+          - periodicidadPagos
+          - operaciones
+        properties:
+          idProducto: 
+            type: integer
+            description: Parámetro que índica el producto que se apertura.
+            example: 1
+          idClasificacionCuenta: 
+            type: integer
+            description: |-
+              Parámetro que índica el producto que se apertura.
+              1.- COLECTORAS -> ES AQUELLA QUE SE DEDICA A RECIBIR FONDOS POR PAGO DE SERVICIOS
+              2.- CUENTAS CON ALTO FLUJO DE EFECTIVO -> SON AQUELLAS EMPRESAS QUE RECIBEN DEPOSITOS VOLUMINOSOS CON FRECUENCIA
+              3.- OTRAS CUENTAS -> EJEMPLO HIBRIDAS
+            example: 1
+          usuario:
+            type: string
+            description: |-
+              Usuario que registra informacion, para fines de bitacora.
+              `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "XA1" 
+          otraClasificacionCuenta:
+            type: string
+            description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+            example: "Otros"
+          cantidadEmpleados: 
+            type: integer
+            description: Parámetro que índica la cantidad de colaboradores que conforman la plantilla del cliente empresarial. 
+            example: 1234
+          codigoDivisa:
+            type: string
+            description: |-
+              Código de divisa de la moneda (String de 3 posiciones) asociada al producto.
+              USD Dolares
+              GTQ Quetzales
+            example: "GTQ"
+          correspondenciaOficinaCentral:
+            type: boolean
+            description: |-
+              Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+              true: Oficina central
+              false: Otra
+            example: true
+          cuentaInicial:
+            type: boolean
+            description: |-
+              Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+              true: Cuenta Inicial
+              false: Adicional
+            example: true
+          ingresos: 
+            type: object
+            description: Informacion de los ingresos
+            required:
+            - ids
+            properties: 
+              ids:
+                type: array
+                description: Informacion de los ingresos
+                items:
+                  description: |-   
+                    Lista de los diferentes fuentes de ingresos del cliente empresarial.
+                    1.  SERVICIOS/COMERCIO
+                    2.  PRODUCCION/MANUFACTURA 
+                    5.  OTROS
+                  example: 1
+              otraDescripcion:
+                type: string
+                description: Parámetro que índica otra fuente de ingreso en caso de no ser ninguno de la lista.
+                example: "Otros"
+          procedenciasRecursos: 
+            type: object
+            required:
+            - ids
+            properties: 
+              ids:
+                type: array
+                items:
+                  description: |-   
+                    Lista de los diferentes fuentes de recursos del cliente empresarial. 
+                    1. AHORRO 
+                    2. HERENCIA O DONACIÓN 
+                    3. PRÉSTAMO 
+                    4. PREMIOS/RIFAS/SORTEOS 
+                    5. SUELDOS/HONORARIOS 
+                    6. VENTA DE BIENES 
+                    7. INVSERIÓN 
+                    8. RECURSOS DE TERCEROS 
+                  example: 1
+              otraDescripcion:
+                type: string
+                description: Parámetro que índica otra fuente de recursos en caso de no ser ninguno de la lista.
+                example: "Otros"
+          usoCuenta: 
+            type: object
+            required:
+            - ids
+            properties: 
+              ids:
+                type: array
+                items:
+                  description: |-   
+                    Lista de los diferentes tipos de uso de la cuenta que se le aperturó al cliente. 
+                    1. Concentración/dispersión de fondos 
+                    2. Administración de gastos/ingresos 
+                    3. Cuenta eje
+                    4. Giros y/o transferencias al extranjero 
+                    5. Compra-venta de divisas 
+                    6. Pago de nómina
+                    7. Pago de créditos
+                    8. Pago de comisiones 
+                    9. Pago de proveedores
+                    10. Pago referenciado 
+                  example: 1
+              otraDescripcion:
+                type: string
+                description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+                example: "Otros"
+          periodicidadPagos: 
+            type: object
+            required:
+            - ids
+            properties: 
+              ids:
+                type: array
+                items:
+                  description: |-   
+                    Lista de los diferentes tipos de periodicidad.
+                    1. Diario
+                    2. Semanal
+                    3. Quincenal
+                    4. Mensual
+                  example: 2
+          operaciones: 
+            type: array 
+            description: Lista con toda la información de la transaccionalidad del cliente empresarial. 
+            items:
+              type: object
+              required:
+                - id
+                - idRangoTransaccion 
+                - idRangoImporte 
+              properties: 
+                id:
+                  type: integer
+                  description: |-
+                    Identificador de la operación que configura el cliente empresarial.
+                    1. Retiros 
+                    2. Depósitos 
+                    3. Transferencias 
+                    4. Compra y Venta Divisas 
+                  example: 1
+                idRangoTransaccion:
+                  type: integer
+                  description: |-
+                    Identificador de la cantidad de transacciones de la operación que configura el cliente empresarial. 
+                    1. 0-50  - BAJA
+                    2. Más de 50 - ALTA 
+                  example: 1
+                idRangoImporte: 
+                  type: integer
+                  description: |-
+                    Identificador del importe total de las transacciones de la operación que configura el cliente empresarial. 
+                    1. De 0.01 a 40,000
+                    2. De 40,000.01 a 80,000.00
+                    3. De 80,000.01 a 160,000.00
+                    4. De 160,000.01 a 400,000.00
+                    5. De 400,000.01 a 4,000,000.00
+                    6. De 4,000,000.01 en adelante
+                  example: 3
+
+
+  request-cliente-apertura-cliente-post:
+    type: object
+    description: Parámetros necesarios para el registro de la apertura de cuenta 
+    required:
+      - idProducto
+      - idClasificacionCuenta
+      - usuario
+      - ingresos
+      - procedenciasRecursos
+      - numeroFiscalClienteEmpresarial
+      - otraClasificacionCuenta
+      - cantidadEmpleados
+      - codigoDivisa
+      - correspondenciaOficinaCentral
+      - cuentaInicial
+      - usosCuenta
+      - periodicidadPagos
+      - operaciones
+    properties:
+      idProducto: 
+        type: integer
+        description: Parámetro que índica el producto que se apertura.
+        example: 1
+      idClasificacionCuenta: 
+        type: integer
+        description: |-
+          Parámetro que índica el producto que se apertura.
+          1.- COLECTORAS -> ES AQUELLA QUE SE DEDICA A RECIBIR FONDOS POR PAGO DE SERVICIOS
+          2.- CUENTAS CON ALTO FLUJO DE EFECTIVO -> SON AQUELLAS EMPRESAS QUE RECIBEN DEPOSITOS VOLUMINOSOS CON FRECUENCIA
+          3.- OTRAS CUENTAS -> EJEMPLO HIBRIDAS
+        example: 1
+      usuario:
+        type: string
+        description: |-
+          Usuario que registra informacion, para fines de bitacora.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "XA1"
+      numeroFiscalClienteEmpresarial:
+        type: string
+        description: |-
+          Número de Identificacion Tributaria (NIT) del cliente empresarial.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03550100218885"
+      otraClasificacionCuenta:
+        type: string
+        description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+        example: "Otros"
+      cantidadEmpleados: 
+        type: integer
+        description: Parámetro que índica la cantidad de colaboradores que conforman la plantilla del cliente empresarial. 
+        example: 1234
+      codigoDivisa:
+        type: string
+        description: |-
+          Código de divisa de la moneda (String de 3 posiciones) asociada al producto.
+          USD Dolares
+          GTQ Quetzales
+        example: "GTQ"
+      correspondenciaOficinaCentral:
+        type: boolean
+        description: |-
+          Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+          true: Oficina central
+          false: Otra
+        example: true
+      cuentaInicial:
+        type: boolean
+        description: |-
+          Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+          true: Cuenta Inicial
+          false: Adicional
+        example: true
+      ingresos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes fuentes de ingresos del cliente empresarial.
+                1.  SERVICIOS/COMERCIO
+                2.  PRODUCCION/MANUFACTURA 
+                5.  OTROS
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otra fuente de ingreso en caso de no ser ninguno de la lista.
+            example: "Otros"
+      procedenciasRecursos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes fuentes de recursos del cliente empresarial. 
+                1. AHORRO 
+                2. HERENCIA O DONACIÓN 
+                3. PRÉSTAMO 
+                4. PREMIOS/RIFAS/SORTEOS 
+                5. SUELDOS/HONORARIOS 
+                6. VENTA DE BIENES 
+                7. INVSERIÓN 
+                8. RECURSOS DE TERCEROS 
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otra fuente de recursos en caso de no ser ninguno de la lista.
+            example: "Otros"
+      usosCuenta: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes tipos de uso de la cuenta que se le aperturó al cliente. 
+                1. Concentración/dispersión de fondos 
+                2. Administración de gastos/ingresos 
+                3. Cuenta eje
+                4. Giros y/o transferencias al extranjero 
+                5. Compra-venta de divisas 
+                6. Pago de nómina
+                7. Pago de créditos
+                8. Pago de comisiones 
+                9. Pago de proveedores
+                10. Pago referenciado 
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+            example: "Otros"
+      periodicidadPagos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes tipos de periodicidad.
+                1. Diario
+                2. Semanal
+                3. Quincenal
+                4. Mensual
+              example: 2
+      operaciones: 
+        type: array 
+        description: Lista con toda la información de la transaccionalidad del cliente empresarial. 
+        items:
+          type: object
+          required:
+            - id
+            - idRangoTransaccion 
+            - idRangoImporte 
+          properties: 
+            id:
+              type: integer
+              description: |-
+                Identificador de la operación que configura el cliente empresarial.
+                1. Retiros 
+                2. Depósitos 
+                3. Transferencias 
+                4. Compra y Venta Divisas 
+              example: 1
+            idRangoTransaccion:
+              type: integer
+              description: |-
+                Identificador de la cantidad de transacciones de la operación que configura el cliente empresarial. 
+                1. 0-50  - BAJA
+                2. Más de 50 - ALTA 
+              example: 1
+            idRangoImporte: 
+              type: integer
+              description: |-
+                Identificador del importe total de las transacciones de la operación que configura el cliente empresarial. 
+                1. De 0.01 a 40,000
+                2. De 40,000.01 a 80,000.00
+                3. De 80,000.01 a 160,000.00
+                4. De 160,000.01 a 400,000.00
+                5. De 400,000.01 a 4,000,000.00
+                6. De 4,000,000.01 en adelante
+              example: 3
+
+
+  request-cliente-apertura-cliente-put:
+    type: object
+    description: Parámetros necesarios para el registro de la apertura de cuenta 
+    required:
+      - idProducto
+      - idClasificacionCuenta
+      - usuario
+      - ingresos
+      - procedenciasRecursos
+      - cuenta
+      - otraClasificacionCuenta
+      - cantidadEmpleados
+      - codigoDivisa
+      - correspondenciaOficinaCentral
+      - cuentaInicial
+      - usosCuenta
+      - periodicidadPagos
+      - operaciones
+    properties:
+      idProducto: 
+        type: integer
+        description: Parámetro que índica el producto que se apertura.
+        example: 1
+      idClasificacionCuenta: 
+        type: integer
+        description: |-
+          Parámetro que índica el producto que se apertura.
+          1.- COLECTORAS -> ES AQUELLA QUE SE DEDICA A RECIBIR FONDOS POR PAGO DE SERVICIOS
+          2.- CUENTAS CON ALTO FLUJO DE EFECTIVO -> SON AQUELLAS EMPRESAS QUE RECIBEN DEPOSITOS VOLUMINOSOS CON FRECUENCIA
+          3.- OTRAS CUENTAS -> EJEMPLO HIBRIDAS
+        example: 1
+      usuario:
+        type: string
+        description: |-
+          Usuario que registra informacion, para fines de bitacora.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "XA1"
+      otraClasificacionCuenta:
+        type: string
+        description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+        example: "Otros"
+      cantidadEmpleados: 
+        type: integer
+        description: Parámetro que índica la cantidad de colaboradores que conforman la plantilla del cliente empresarial. 
+        example: 1234
+      codigoDivisa:
+        type: string
+        description: |-
+          Código de divisa de la moneda (String de 3 posiciones) asociada al producto.
+          USD Dolares
+          GTQ Quetzales
+        example: "GTQ"
+      correspondenciaOficinaCentral:
+        type: boolean
+        description: |-
+          Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+          true: Oficina central
+          false: Otra
+        example: true
+      cuentaInicial:
+        type: boolean
+        description: |-
+          Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+          true: Cuenta Inicial
+          false: Adicional
+        example: true
+      cuenta:
+        type: object
+        required:
+          - sucursal
+          - numero
+        properties:
+          sucursal:
+            type: string
+            description: |-
+              Numero de la sucursal gestora a la cual está asignado el cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0355"
+          numero:
+            type: string
+            description: |-
+              Número de cuenta del cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0100219895"
+      ingresos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes fuentes de ingresos del cliente empresarial.
+                1.  SERVICIOS/COMERCIO
+                2.  PRODUCCION/MANUFACTURA 
+                5.  OTROS
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otra fuente de ingreso en caso de no ser ninguno de la lista.
+            example: "Otros"
+      procedenciasRecursos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes fuentes de recursos del cliente empresarial. 
+                1. AHORRO 
+                2. HERENCIA O DONACIÓN 
+                3. PRÉSTAMO 
+                4. PREMIOS/RIFAS/SORTEOS 
+                5. SUELDOS/HONORARIOS 
+                6. VENTA DE BIENES 
+                7. INVSERIÓN 
+                8. RECURSOS DE TERCEROS 
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otra fuente de recursos en caso de no ser ninguno de la lista.
+            example: "Otros"
+      usosCuenta: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes tipos de uso de la cuenta que se le aperturó al cliente. 
+                1. Concentración/dispersión de fondos 
+                2. Administración de gastos/ingresos 
+                3. Cuenta eje
+                4. Giros y/o transferencias al extranjero 
+                5. Compra-venta de divisas 
+                6. Pago de nómina
+                7. Pago de créditos
+                8. Pago de comisiones 
+                9. Pago de proveedores
+                10. Pago referenciado 
+              example: 1
+          otraDescripcion:
+            type: string
+            description: Parámetro que índica otro uso de la cuenta del cliente en caso de no ser ninguno de la lista.
+            example: "Otros"
+      periodicidadPagos: 
+        type: object
+        required:
+        - ids
+        properties: 
+          ids:
+            type: array
+            items:
+              description: |-   
+                Lista de los diferentes tipos de periodicidad.
+                1. Diario
+                2. Semanal
+                3. Quincenal
+                4. Mensual
+              example: 2
+      operaciones: 
+        type: array 
+        description: Lista con toda la información de la transaccionalidad del cliente empresarial. 
+        items:
+          type: object
+          required:
+            - id
+            - idRangoTransaccion 
+            - idRangoImporte 
+          properties: 
+            id:
+              type: integer
+              description: |-
+                Identificador de la operación que configura el cliente empresarial.
+                1. Retiros 
+                2. Depósitos 
+                3. Transferencias 
+                4. Compra y Venta Divisas 
+              example: 1
+            idRangoTransaccion:
+              type: integer
+              description: |-
+                Identificador de la cantidad de transacciones de la operación que configura el cliente empresarial. 
+                1. 0-50  - BAJA
+                2. Más de 50 - ALTA 
+              example: 1
+            idRangoImporte: 
+              type: integer
+              description: |-
+                Identificador del importe total de las transacciones de la operación que configura el cliente empresarial. 
+                1. De 0.01 a 40,000
+                2. De 40,000.01 a 80,000.00
+                3. De 80,000.01 a 160,000.00
+                4. De 160,000.01 a 400,000.00
+                5. De 400,000.01 a 4,000,000.00
+                6. De 4,000,000.01 en adelante
+              example: 3
+
+
+  requestConsultaMovimientos:
+    type: object
+    required:
+      - idTipoOperacion
+      - cuenta
+      - fechaInicio
+      - fechaFin
+      - numeroPagina
+      - registrosPagina
+    properties:
+      idTipoOperacion:
+        type: integer
+        description: |-
+          Identificador del tipo de operación (Consultar catálogo).
+          Si no se utiliza este filtrado se envía 0.
+        example: 1
+      fechaInicio:
+        type: string
+        description: Fecha inicio para el cual se obtendrán los movimientos (DD-MM-YYYY).
+        example: "01-04-2024"
+      fechaFin:
+        type: string
+        description: Fecha fin para el cual se obtendrán los movimientos (DD-MM-YYYY).
+        example: "30-04-2024"
+      montoMinimo:
+        type: number
+        description: |-
+          Monto minimo para el cual se obtendrán los movimientos.
+          Si no se utiliza este filtrado se envía 0.
+        example: 1000.99
+      montoMaximo:
+        type: number
+        description: |-
+          Monto maximo para el cual se obtendrán los movimientos.
+          Si no se utiliza este filtrado se envía 0.
+        example: 100000.99      
+      cuenta:
+        type: object
+        required:
+          - sucursal
+          - numero
+        properties:
+          sucursal:
+            type: string
+            description: |-
+              Numero de la sucursal gestora a la cual está asignado el cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0355"
+          numero:
+            type: string
+            description: |-
+              Número de cuenta del cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0100219895"
+      numeroPagina:
+        type: integer
+        description:  Número de pagina solicitado.
+        example: 1
+      registrosPagina:
+        type: integer
+        description:  Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15.
+        example: 15
+
+
+  responseCuentas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - cuentas
+          - paginacion
+        properties:
+          cuentas:
+            type: array
+            description: Lista de cuentas.
+            items:
+              type: object
+              description: Objeto con los datos del movimiento.
+              required:
+                - idProducto
+                - idEstatus
+                - usuario
+                - cuenta
+                - estatus
+              properties:
+                idProducto: 
+                  type: integer
+                  description: Parámetro que índica el producto que se apertura.
+                  example: 1
+                idEstatus:
+                  type: integer
+                  description: |-
+                    Identificador que contiene el estatus de cuenta.
+                    0: Todos
+                    1: En proceso
+                    2: Activa
+                  example: 1
+                usuario:
+                  type: string
+                  description: |-
+                    Usuario que registra informacion, para fines de bitacora.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "XA1"
+                estatus:
+                  type: string
+                  description: |-
+                    Estatus de la cuenta.
+                  example: "En proceso"  
+                cuenta:
+                  type: object
+                  required:
+                    - sucursal
+                    - numero
+                    - digitoVerificador
+                  properties:
+                    sucursal:
+                      type: string
+                      description: |-
+                        Numero de la sucursal gestora a la cual está asignada la cuenta.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "0355"
+                    numero:
+                      type: string
+                      description: |-
+                        Número de cuenta del cliente
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "0100219895"             
+          paginacion:
+            type: object
+            required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+            properties:
+              totalPaginas:
+                type: integer
+                description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                example: 2
+              totalRegistrosPorPagina:
+                type: integer
+                description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                example: 15
+              totalRegistros:
+                type: integer
+                description: Universo total de información de registros
+                example: 30
+              pagina:
+                type: integer
+                description: Número de pagina solicitada
+                example: 1
+
+
+  responseConsultaMovimientos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - movimientos
+          - paginacion
+        properties:
+          movimientos:
+            type: array
+            description: Lista de movimientos.
+            items:
+              type: object
+              description: Objeto con los datos del movimiento.
+              required:
+                - numeroOperacion
+                - tipoOperacion
+                - monto
+                - saldoDisponible
+                - concepto
+                - codigoDivisa
+                - debito
+                - fechaHoraOperacion
+              properties:
+                numeroOperacion:
+                  type: string
+                  description: |-
+                    Número único de identificación de la operación.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "0000234567"
+                tipoOperacion:
+                  type: string
+                  description: Descripción del tipo de operación realizado.
+                  example: "Tranferencia ACH"
+                monto:
+                  type: string
+                  description: |-
+                    Cantidad o monto del movimiento.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "1.00"
+                saldoDisponible:
+                  type: string
+                  description: |-
+                    Parámetro que indica el saldo disponible después del cargo.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "10.00"
+                concepto:
+                  type: string
+                  description: Concepto, razón o motivo del movimiento.
+                  example: "Pago a trabajadores"
+                codigoDivisa:
+                  type: string
+                  description: |-
+                    Código de divisa de la moneda (String de 3 posiciones).
+                    USD: Dolares
+                    GTQ: Quetzales
+                  example: "GTQ"
+                debito:
+                  type: boolean
+                  description: |-
+                    Bandera que indica si el movimiento fue realizado con un débito o un crédito.
+                    true: Débito
+                    false: Crédito
+                  example: true
+                fechaHoraOperacion:
+                  type: string
+                  description: Fecha y hora en la que se realizó la operación (DD-MM-YYYY HH:MM:SS).
+                  example: "31-05-2024 12:10:25"
+          paginacion:
+            type: object
+            required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+            properties:
+              totalPaginas:
+                type: integer
+                description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                example: 2
+              totalRegistrosPorPagina:
+                type: integer
+                description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                example: 15
+              totalRegistros:
+                type: integer
+                description: Universo total de información de registros
+                example: 30
+              pagina:
+                type: integer
+                description: Número de pagina solicitada
+                example: 1
+
+
+  error400:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida."
+      folio: 
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.400001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Parametros incorrectos."
+  
+
+  error401:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Entrada incorrecta.
+        example: "401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001"
+      mensaje:
+        type: string
+        description: Descripción del error.
+        example: "No estas autorizado, favor de validar"
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error.
+        example: "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.401001"
+      detalles:
+        type: array
+        description: Lista de detalles de errores.
+        items:
+          type: string
+          description: Lista de errores
+          example: "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+
+
+  error404:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Recurso no encontrado.
+        example: "404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404001"
+      mensaje:
+        type: string
+        description: Descripción del error.
+        example: "Información no encontrada, favor de validar."
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error.
+        example: "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.404001"
+      detalles:
+        type: array
+        description: Lista de detalles de errores.
+        items:
+          type: string
+          description: Lista de errores
+          example: "No se obtuvo información relacionada a la consulta."
+  
+  
+  error500:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "Ocurrio algo inesperado."
+      folio: 
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Gestion-Cuentas.500001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Error interno del servidor."
+
+
+  summary:
+    type: object
+    properties: 
+      api-name:
+        type: string
+        description: API que se encarga de realizar la gestión de cuentas.
+        example: "API Gestión cuentas."
+      movimientos-busquedas-post:
+        type: string
+        description: Recurso que se utiliza para consultar los movimientos por periodo, rango de montos y tipos de operación.
+        example: "Consulta de movimientos."

@@ -1,0 +1,1241 @@
+swagger: '2.0'
+info:
+  version: "1.0"
+  title: API Catálogos Operaciones Cuentas
+  description: API para la consulta de catálogos.
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /sistemas-lam/gtm/captacion/bea/apertura-cuentas/operaciones-cuentas/catalogos/v1
+
+schemes:
+- https
+produces:
+- application/json
+consumes:
+- application/json
+securityDefinitions:
+  Bearer:
+    description: >
+      Para acceder a la API se debe pasar un token válido en todas las consultas.
+      La siguiente sintaxis se debe utilizar en el encabezado 'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+
+paths:
+
+  /clasificaciones:
+    get:
+      summary: Consulta las diferentes clasificaciones que puede tener una cuenta.
+      description: Recurso que se utiliza para obtener las diferentes clasificaciones que puede tener una cuenta según su tipo de uso y operación.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseClasificaciones'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "clasificaciones": [
+                    {
+                      "id": 1,
+                      "descripcion": "Colectoras"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /ingresos:
+    get:
+      summary: Consulta las principales fuentes de ingresos.
+      description: Recurso que se utiliza para obtener la lista las principales fuentes de ingresos de los clientes o empresas que poseen una cuenta.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseFuentesIngresos'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "ingresos": [
+                    {
+                      "id": 1,
+                      "descripcion": "Servicios/Comercio"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /procedencias-recursos:
+    get:
+      summary: Consulta los tipos de origen del dinero que será depositado en la cuenta.
+      description: Recurso que se utiliza para obtener la lista de los diferentes tipos de origen del dinero que será depositado en la cuenta.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseProcedenciasRecursos'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "procedenciasRecursos": [
+                    {
+                      "id": 1,
+                      "descripcion": "Ahorro"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /usos-cuentas:
+    get:
+      summary: Consulta los propósitos principales para los que se utilizará la cuenta.
+      description: Recurso que se utiliza para obtener la lista de los diferentes propósitos principales para los que se utilizará la cuenta.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseUsosCuentas'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "usosCuentas": [
+                    {
+                      "id": 1,
+                      "descripcion": "Pago de nómina"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /periodicidades:
+    get:
+      summary: Consulta los tipos de frecuencia con la que se realizarán transacciones en la cuenta.
+      description: Recurso que se utiliza para obtener la lista de los diferentes tipos de frecuencia con la que se realizarán transacciones en la cuenta.
+      tags:
+        - Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responsePeriodicidad'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "periodicidades": [
+                    {
+                      "id": 1,
+                      "descripcion": "Semanal"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /actividades/operaciones:
+    get:
+      summary: Consulta los tipos de movimientos financieros.
+      description: Recurso que se utiliza para obtener la lista de los diferentes tipos de movimientos financieros más comunes que el cliente realizará en la cuenta.
+      tags:
+        - Actividades Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/response-actividades-operaciones'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "operaciones": [
+                    {
+                      "id": 1,
+                      "descripcion": "Retiros"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /actividades/transaccionalidades:
+    get:
+      summary: Consulta la clasificación del volumen de transacciones realizadas en la cuenta.
+      description: Recurso que se utiliza para obtener la lista de clasificación del volumen de transacciones realizadas en la cuenta.
+      tags:
+        - Actividades Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseTransaccionalidades'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "transaccionalidades": [
+                    {
+                      "id": 1,
+                      "descripcion": "Baja"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+  /actividades/importes:
+    get:
+      summary: Consulta los rangos monetarios.
+      description: Recurso que se utiliza para obtener la lista de los rangos monetarios dentro de los cuales se ubican las transacciones realizadas en la cuenta.
+      tags:
+        - Actividades Cuentas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud.
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 199
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: '#/definitions/responseImportes'
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "importes": [
+                    {
+                      "id": 1,
+                      "descripcion": "De 0.01 a 40,000"
+                    }
+                  ]
+                }
+              }
+        400:
+          description: Petición incorrecta
+          schema:
+            $ref: '#/definitions/error400'
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        500:
+          description: Error inesperado
+          schema:
+            $ref: '#/definitions/error500'
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+
+
+definitions:
+
+
+  responseOperaciones:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - operaciones
+        properties:
+          operaciones:
+            type: array
+            description: Lista de los tipos de operaciones.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de operación.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de operación.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de operación.
+                  example: "Transferencia ACH"
+
+  
+  response-perfiles-economicos-fuentes-ingresos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - fuentesIngresos
+        properties:
+          fuentesIngresos:
+            type: array
+            description: Lista de los tipos de fuentes de ingresos que las empresas.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de fuentes de ingresos que las empresas
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de fuente de ingresos.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de fuente de ingresos.
+                  example: "Venta / Prestación de Productos / Servicios"
+
+
+  response-documentos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - documentos
+        properties:
+          documentos:
+            type: array
+            description: Lista de los tipos de documentos.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de documentos para empresas.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de documento.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de documento.
+                  example: "FORMULARIO DE DECLARACIÓN DE BENEFICIARIO FINAL"
+
+
+  responseImportes:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - importes
+        properties:
+          importes:
+            type: array
+            description: Lista de los rangos monetarios dentro de los cuales se ubican las transacciones realizadas en la cuenta.
+            items:
+              type: object
+              description: Objeto con los datos de los rangos monetarios.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de rango monetario.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de rango monetario.
+                  example: "De 0.01 a 40,000"
+
+
+
+  responseTransaccionalidades:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - transaccionalidades
+        properties:
+          transaccionalidades:
+            type: array
+            description: Lista de clasificación del volumen de transacciones realizadas en la cuenta.
+            items:
+              type: object
+              description: Objeto con los datos del tipo clasificación del volumen de transacciones.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de clasificación.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de clasificación.
+                  example: "Baja"
+
+
+
+  response-actividades-operaciones:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - operaciones
+        properties:
+          operaciones:
+            type: array
+            description: Lista de tipo de movimientos financieros más comunes que el cliente realizará en la cuenta.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de operación.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de operación.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de operación.
+                  example: "Retiros"
+
+
+  responsePeriodicidad:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - periodicidades
+        properties:
+          periodicidades:
+            type: array
+            description: Lista de los tipos de periodicidades.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de periodicidad.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de periodicidad.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de periodicidad.
+                  example: "Semanal"
+
+
+  responseUsosCuentas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - usosCuentas
+        properties:
+          usosCuentas:
+            type: array
+            description: Lista de los tipos de usos de cuenta.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de uso de cuenta.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de uso de cuenta.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de uso de cuenta.
+                  example: "Pago de nómina"
+
+
+  responseProcedenciasRecursos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - procedenciasRecursos
+        properties:
+          procedenciasRecursos:
+            type: array
+            description: Lista de los tipos de procedencias de recursos.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de procedencia de recurso.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de procedencia de recurso.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de procedencia de recurso.
+                  example: "Ahorro"
+
+
+  responseFuentesIngresos:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - ingresos
+        properties:
+          ingresos:
+            type: array
+            description: Lista las principales fuentes de ingresos de los clientes o empresas que poseen una cuenta.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de fuente de ingreso.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de fuente de ingreso.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de fuente de ingreso.
+                  example: "Servicios/Comercio"
+
+
+  responseClasificaciones:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - clasificaciones
+        properties:
+          clasificaciones:
+            type: array
+            description: Lista de los tipos de clasificaciones.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de clasificaciones.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de clasificacion.
+                  example: 1
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de clasificacion.
+                  example: "Colectoras"
+
+  responseEntidadesBancarias:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - entidadesBancarias
+          - paginacion
+        properties:
+          entidadesBancarias:
+            type: array
+            description: Lista de los tipos de entidades.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de entidades.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de entidades.
+                  example: 4
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de entidades.
+                  example: "Entidad lucrativa"
+  
+  responseEntidadesBancariasSociedades:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: Descripción de la operación
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Folio de operación
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type:  object
+        required:
+          - sociedades
+          - paginacion
+        properties:
+          sociedades:
+            type: array
+            description: Lista de los tipos de sociedades.
+            items:
+              type: object
+              description: Objeto con los datos del tipo de sociedades.
+              required:
+                - id
+                - descripcion
+              properties:
+                id:
+                  type: integer
+                  description: Identificador del tipo de sociedad.
+                  example: 4
+                descripcion:
+                  type: string
+                  description: Descripción del tipo de sociedad.
+                  example: "Sociedad Mercantil Extranjera"
+          paginacion:
+            type: object
+            required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+            properties:
+              totalPaginas:
+                type: integer
+                description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                example: 2
+              totalRegistrosPorPagina:
+                type: integer
+                description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                example: 15
+              totalRegistros:
+                type: integer
+                description: Universo total de información de registros
+                example: 30
+              pagina:
+                type: integer
+                description: Número de pagina solicitada
+                example: 1
+
+  error400:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida."
+      folio: 
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.400001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Parametros incorrectos."
+  
+  error401:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Entrada incorrecta.
+        example: "401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.401001"
+      mensaje:
+        type: string
+        description: Descripción del error.
+        example: "No estas autorizado, favor de validar"
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error.
+        example: "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.401001"
+      detalles:
+        type: array
+        description: Lista de detalles de errores.
+        items:
+          type: string
+          description: Lista de errores
+          example: "El x-id-acceso está expirado o no es válido,favor de solicitar uno nuevo"
+
+  error500:
+    type: object
+    required:
+      - codigo
+      - mensaje
+      - folio
+      - info
+      - detalles
+    properties:
+      codigo:
+        type: string
+        description: Código del error
+        example: "500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001"
+      mensaje:
+        type: string
+        description: Descripción del error
+        example: "Ocurrio algo inesperado."
+      folio: 
+        type: string
+        description: Número de folio de la operación
+        example: "202406232439576fd108c10Z05NOG"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Bea-Apertura-Cuentas-Operaciones-Cuentas-Catalogos.500001"
+      detalles:
+        type: array
+        description: Lista de errores
+        items:
+          type: string
+          description: Lista de errores
+          example: "Error interno del servidor."
+
+  summary:
+    type: object
+    properties: 
+      api-name:
+        type: string
+        description: API para la consulta de catálogos.
+        example: "API Catálogos"
+      operaciones-get:
+        type: string
+        description: Recurso que se utiliza para obtener la lista de los diferentes tipos de operaciones bancarias.
+        example: "Consulta los tipos de operaciones bancarias."
+      entidades-bancarias-get:
+        type: string
+        description: Recurso que se utiliza para obtener la lista de los diferentes tipos de entidades bancarias.
+        example: "Consulta de tipos de entidades bancarias"
+      entidades-bancarias-sociedades-get:
+        type: string
+        description: Recurso que se utiliza para obtener la lista de los diferentes tipos de sociedades.
+        example: "Consulta los tipos de sociedades"

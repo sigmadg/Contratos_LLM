@@ -1,0 +1,4 @@
+transformers>=4.40.0
+datasets==2.16.1
+fsspec[http]<=2025.3.0,>=2023.1.0
+torch>=2.0.0

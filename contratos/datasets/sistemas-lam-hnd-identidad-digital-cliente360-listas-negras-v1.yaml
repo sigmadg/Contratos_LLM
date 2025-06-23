@@ -1,0 +1,284 @@
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: API personas
+  description: API para validaciones de Listas Negras LAM
+host: "dev-api.bancoazteca.com.mx:8080"
+basePath: /sistemas/lam/hnd/identidad-digital/cliente360/listas-negras/v1
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions:
+  Bearer:
+    description: >
+      Para acceder a la API se debe pasar un token válido en todas las
+      consultas. La siguiente sintaxis se debe utilizar en el encabezado
+      'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+
+paths:
+  /clientes/busquedas:
+    post:
+      description: Consulta de listas negras
+      tags:
+        - Listas Negras
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          type: string
+          description: |-
+            Identificador para el cifrado y descifrado de llaves asimétricas
+            `Importante:` El valor presentado en la propiedad "example value" es solo un ejemplo.
+          required: true
+          default: "10000"
+        - name: body
+          in: body
+          required: true
+          description: Datos necesarios para realizar la validacion en Listas Negras
+          schema:
+            $ref: "#/definitions/requestClientesBusquedas"
+      responses:
+        200:
+          description: |-
+            Operación exitosa
+          schema:
+            $ref: "#/definitions/responseClientesBusquedas"
+          examples:
+            application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "awsapigeermczdev01-11257-2363-1",
+                  "resultado": {
+                    "coincidencias": true,
+                    "coincidenciasPEPS": true
+                  }
+                }
+         
+        400:
+          description: Error
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.400003",
+                "mensaje": "Solicitud mal formada, favor de validar.",
+                "folio": "22920190128134317232",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.400001",
+                "detalles": [
+                  "Parámetros no válidos, por favor valide su información."
+                ]
+              }
+
+        401:
+          description: Error
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.401002",
+                "mensaje": "No estas autorizado, favor de validar.",
+                "folio": "22920190128134317232",
+                "info": "https://dev-api.bancoazteca.com.mx/info#401.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras",
+                "detalles": [
+                  "Las llaves de cifrado han expirado."
+                ]
+              }
+
+
+        500:
+          description: Error inesperado
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.1.0",
+                "mensaje": "Problema interno en el servidor, favor de validar.",
+                "folio": "awsapigeermczdev02-20183-46708-1",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.500000",
+                "detalles": [
+                  "Ocurrió un problema en el servidor."
+                ]
+              }
+
+
+
+      security:
+        - Bearer: []
+
+definitions:
+  requestClientesBusquedas:
+    type: object
+    required: 
+      - nombre
+      - primerApellido
+      - segundoApellido
+    properties:
+      nombre:
+        type: string
+        description: |-
+         Nombre(s) del cliente.
+         `Importante:` Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del API de Seguridad con el cifrado RSA/ECB/OAEPWITHSHA-256ANDMGF1PADDING Padding encoding UTF-8.
+        example: "Antonio Baz"
+      primerApellido:
+        type: string
+        description: |-
+         Primer apellido del cliente.
+         `Importante:` Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del API de Seguridad con el cifrado RSA/ECB/OAEPWITHSHA-256ANDMGF1PADDING Padding encoding UTF-8.
+        example: "Perez"
+      segundoApellido:
+        type: string
+        description: |-
+         Segundo apellido del cliente.
+         `Importante:` Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del API de Seguridad con el cifrado RSA/ECB/OAEPWITHSHA-256ANDMGF1PADDING Padding encoding UTF-8.
+        example: "Rocha"
+      fechaNacimiento:
+        type: string
+        description: |-
+         Fecha de nacimiento del cliente (DD-MM-AAAA).
+         `Importante:` Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del API de Seguridad con el cifrado RSA/ECB/OAEPWITHSHA-256ANDMGF1PADDING Padding encoding UTF-8.         
+        example: "12-05-1993"
+
+  responseClientesBusquedas:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        description: Descripción de la operación
+        type: string
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: Número de folio de la operación
+        example: "awsapigeermczdev01-11257-2363-1"
+      resultado:
+        type: object
+        required:
+        - coincidencias
+        - coincidenciasPEPS
+        properties:
+          coincidencias:
+            type: boolean
+            description: Bandera que indica si se encontraron coincidencias en la búsqueda de personas bajo los parámetros indicados.
+            example: true
+          coincidenciasPEPS:
+            type: boolean
+            description: Bandera que indica si se encontraron coincidencias personas dentro de PEPS
+            example: true
+
+  error400:
+    type: object
+    properties:
+      codigo:
+        type: string
+        description: Código del error busqueda.
+        example: "400.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.400003"
+      mensaje:
+        type: string
+        description: Mensaje del error de busqueda.
+        example: Solicitud mal formada, favor de validar.
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "22920190128134317232"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.400001"
+      detalles:
+        type: array
+        description: Detalles de la incidencia
+        items:
+          type: string
+          description: Detalles de la incidencia
+          example: "Parámetros no válidos, por favor valide su información."
+
+  error401:
+    type: object
+    required:
+       - codigo
+       - mensaje
+       - folio
+       - info
+       - detalles
+    properties:
+      codigo: 
+        type: string
+        description: Usuario no autorizado
+        example: "401.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.401002"
+      mensaje: 
+        type: string
+        description: Descripcción del error
+        example: "No estas autorizado, favor de validar."
+      folio: 
+        type: string
+        description: Numero de folio de la operación
+        example: "22920190128134317232"
+      info: 
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://dev-api.bancoazteca.com.mx/info#401.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras"
+      detalles: 
+        type: array
+        description: Detalles de la incidencia
+        items:
+          type: string
+          description: Lista de errores
+          example:  "Las llaves de cifrado han expirado."
+
+  error500:
+    type: object
+    properties:
+      codigo:
+        type: string
+        description: Código del error busqueda.
+        example: "500.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.1.0"
+      mensaje:
+        type: string
+        description: Mensaje del error de busqueda.
+        example: "Problema interno en el servidor, favor de validar."
+      folio:
+        type: string
+        description: Número de folio de la operación.
+        example: "awsapigeermczdev02-20183-46708-1"
+      info:
+        type: string
+        description: Rutas de ayuda para atender el error
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras.500000"
+      detalles:
+        type: array
+        description: Detalles de la incidencia
+        items:
+          type: object
+          description: Detalles de la incidencia
+          example: "Ocurrió un problema en el servidor."
+
+  summary:
+    type: object
+    properties:
+      api-name:
+        type: string
+        description: Específica al nombre del API que se despliega en el portal
+        example: "Sistemas-Lam-Hnd-Identidad-Digital-Cliente-360-Listas-Negras-v1"
+      clientes-busquedas-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Consulta de Listas Negras
+            example: "Consulta Listas Negras"

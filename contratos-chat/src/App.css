@@ -1,0 +1,234 @@
+/* Estilos mejorados para una apariencia más profesional */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: #1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-content {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 1.5rem;
+    height: calc(100vh - 2rem);
+}
+
+/* Paneles laterales - Estilo mejorado */
+.json-panel {
+    flex: 1;
+    min-width: 280px;
+    max-width: 320px;
+    background: #2b2b2b;
+    border-radius: 10px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    border-top: 4px solid;
+}
+
+.left-panel {
+    order: 1;
+    border-top-color: #4a90e2; /* Azul para entrada */
+}
+
+.right-panel {
+    order: 3;
+    border-top-color: #d91f18; /* Rojo para salida */
+}
+
+.json-panel h3 {
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #444;
+    text-align: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.json-panel pre {
+    flex-grow: 1;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0.5rem 0 0 0;
+    font-family: 'Consolas', monospace;
+    font-size: 0.85rem;
+    color: #e0e0e0;
+    background: #1e1e1e;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-y: auto;
+    line-height: 1.5;
+    border: 1px solid #444;
+}
+
+/* Chat central - Estilo mejorado */
+.chat-container {
+    order: 2;
+    flex: 2;
+    min-width: 450px;
+    background: #2b2b2b;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 1.2rem;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: bold;
+    background: linear-gradient(135deg, #d91f18 0%, #a51a15 100%);
+    color: white;
+    border-bottom: none;
+    letter-spacing: 0.5px;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 1.2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background-color: #1e1e1e;
+}
+
+.message {
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    max-width: 85%;
+    word-wrap: break-word;
+    line-height: 1.4;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #4a90e2 0%, #2a6fc9 100%);
+    color: white;
+    border: none;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: #3a3a3a;
+    color: #f0f0f0;
+    border: 1px solid #444;
+}
+
+/* Input mejorado */
+.chat-input {
+    display: flex;
+    padding: 1rem;
+    background: #2b2b2b;
+    border-top: 1px solid #444;
+    gap: 0.8rem;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #1e1e1e;
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.chat-input input:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+.chat-input button {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, #ffd911 0%, #e6c30d 100%);
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.chat-input button:hover {
+    transform: translateY(-1px);
+}
+
+
+.file-upload-container {
+    width: 100%;
+    padding: 0.8rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+
+.download-link {
+    margin-top: 10px;
+    display: inline-block;
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    padding: 8px 16px;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.download-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.json-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+
+.file-upload-input {
+    display: none;
+}
+
+.file-upload-label {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+
+.file-upload-button {
+    display: block;
+    padding: 0.7rem 1rem;
+    background: linear-gradient(135deg, #428b72 0%, #2e6d56 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.file-upload-button:hover {
+    background: linear-gradient(135deg, #57b896 0%, #3a8a6f 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.file-upload-button::before {
+    content: "📁";
+    font-size: 1rem;
+}

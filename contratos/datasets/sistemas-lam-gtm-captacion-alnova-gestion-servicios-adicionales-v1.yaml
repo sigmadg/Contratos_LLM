@@ -1,0 +1,1040 @@
+swagger: "2.0"
+
+info:
+  version: "1.0"
+  title: API Gestión Servicios Adicionales
+  description: |-
+    API Gestión Servicios Adicionales permite registrar, actualizar y consultar los servicios adicionales configurados para las cuentas de clientes empresariales. Entre estos servicios se encuentran opciones como pago a plantilla, pago a proveedores y transferencias LBTR. Esta API proporciona operaciones tipo CRUD para gestionar los servicios asignados a una cuenta específica.
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /sistemas-lam/gtm/captacion/alnova/gestion-servicios-adicionales/v1
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions: 
+  Bearer:
+    description: |-
+      Para acceder a la API se debe pasar un token válido en todas las
+      consultas. La siguiente sintaxis se debe utilizar en el encabezado
+      'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+
+paths: 
+  /servicios-adicionales: 
+    post: 
+      description: Recurso que realiza la alta de servicios adicionales para una cuenta de cliente empresarial.
+      summary: Recurso que realiza el registro de servicios adicionales.
+      tags: 
+        - Servicios 
+      consumes: 
+        - application/json
+      produces: 
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la alta de servicios adicionales.
+          schema: 
+            $ref: '#/definitions/resquestServiciosPost'
+      responses:
+          201:
+            description: Elemento Creado.
+            schema:
+              $ref: "#/definitions/responseServiciosPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+      security:
+        - Bearer: []
+    put: 
+      description: Recurso que realiza la actualización de servicios adicionales para una cuenta de cliente empresarial.
+      summary: Recurso que realiza la modificación de servicios adicionales para una cuenta de cliente empresarial.
+      tags: 
+        - Servicios 
+      consumes: 
+        - application/json
+      produces: 
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la actualización de servicios adicionales.
+          schema: 
+            $ref: '#/definitions/requestServiciosPut'
+      responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseServiciosPut"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG"
+                }
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+      security:
+        - Bearer: []
+  /servicios-adicionales/busquedas: 
+    post: 
+      description: Recurso que realiza la búsqueda de todos los servicios adicionales asociados a las cuentas de un cliente.
+      summary: Recurso que realiza la consulta todos los servicios adicionales asociados a las cuentas de un cliente.
+      tags: 
+        - Servicios 
+      consumes: 
+        - application/json
+      produces: 
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la consulta de servicios adicionales.
+          schema: 
+            $ref: '#/definitions/requestServiciosBusquedasPost'
+      responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseServiciosBusquedasPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "cuentas": [
+                      {
+                        "cuenta": {
+                          "sucursal": "0355",
+                          "numero": "0100219895"
+                        },
+                        "servicios": [
+                          {
+                            "id": 1,
+                            "activo": false
+                          }
+                        ]
+                      }
+                    ],
+                    "paginacion": {
+                      "totalPaginas": 200,
+                      "totalRegistrosPorPagina": 15,
+                      "totalRegistros": 3000,
+                      "pagina": 1
+                    }
+                  }
+                }
+
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+      security:
+        - Bearer: []
+  /servicios-adicionales/detalles/busquedas: 
+    post: 
+      description: Recurso que realiza la búsqueda de los servicios adicionales configurados para una cuenta específica
+      summary: Recurso que realiza la consulta de los servicios adicionales configurados para una cuenta específica
+      tags: 
+        - Servicios 
+      consumes: 
+        - application/json
+      produces: 
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 3579
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la consulta de servicios adicionales.
+          schema: 
+            $ref: '#/definitions/requestServiciosDetallesBusquedasPost'
+      responses:
+          200:
+            description: Ok.
+            schema:
+              $ref: "#/definitions/responseServiciosDetallesBusquedasPost"
+            examples:
+              application/json: |-
+                {
+                  "mensaje": "Operación exitosa",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "resultado": {
+                    "servicios": [
+                      {
+                        "id": 1,
+                        "activo": false
+                      }
+                    ]
+                  }
+                }
+
+          400:
+            description: Solicitud incorrecta.
+            schema:
+              $ref: "#/definitions/error400"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001",
+                  "detalles": [
+                    "Parametros incorrectos."
+                  ]
+                }
+          401:
+            description: Sin Autorización.
+            schema:
+              $ref: "#/definitions/error401"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "mensaje": "No estas autorizado, favor de validar",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001",
+                  "detalles": [
+                    "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                  ]
+                }
+          404:
+            description: Información no Encontrada
+            schema:
+              $ref: '#/definitions/error404'
+            examples:
+              application/json: |-
+                {
+                  "codigo": "404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.404001",
+                  "mensaje": "Información no encontrada, favor de validar.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.404001",
+                  "detalles": [
+                    "No se obtuvo información relacionada a la consulta."
+                  ]
+                }
+
+          500:
+            description: Error interno de servidor.
+            schema:
+              $ref: "#/definitions/error500"
+            examples:
+              application/json: |-
+                {
+                  "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "mensaje": "Ocurrio algo inesperado.",
+                  "folio": "202406232439576fd108c10Z05NOG",
+                  "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001",
+                  "detalles": [
+                    "Error interno del servidor."
+                  ]
+                }
+      security:
+        - Bearer: []
+
+
+definitions:
+
+
+  resquestServiciosPost: 
+    type: object
+    required:
+      - usuario
+      - terminal 
+      - clienteAlnova
+      - cuenta
+      - servicios
+    properties: 
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      cuenta:
+        type: object
+        required:
+          - sucursal
+          - numero
+        properties:
+          sucursal:
+            type: string
+            description: |-
+              Numero de la sucursal gestora a la cual está asignada la cuenta.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0355"
+          numero:
+            type: string
+            description: |-
+              Número de cuenta del cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0100219895"
+      servicios:  
+        type: array
+        description: informacion de servicios adicionales
+        items: 
+          type: object
+          description: informacion de servicios adicionales
+          required:
+            - id  
+            - activo
+          properties: 
+            id:
+              type: integer
+              description: |-
+                Identificador del servicio adicional.
+                1.- Pago Planilla
+                2.- Pago Proveedor
+                3.- Transferencia LBTR
+              example: 1 
+            activo: 
+              type: boolean
+              description: Parámetro que índica si el servicio adicional se encuentra activo o no. 
+              example: false
+
+  responseServiciosPost: 
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestServiciosPut: 
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - cuenta 
+      - servicios
+    properties: 
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      cuenta:
+        type: object
+        required:
+          - sucursal
+          - numero
+        properties:
+          sucursal:
+            type: string
+            description: |-
+              Numero de la sucursal gestora a la cual está asignada la cuenta.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0355"
+          numero:
+            type: string
+            description: |-
+              Número de cuenta del cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0100219895"
+      servicios:  
+        type: array
+        description: informacion de servicios adicionales
+        items: 
+          type: object
+          description: informacion de servicios adicionales
+          required:
+            - id  
+            - activo
+          properties: 
+            id:
+              type: integer
+              description: |-
+                Identificador del servicio adicional.
+                1.- Pago Planilla
+                2.- Pago Proveedor
+                3.- Transferencia LBTR
+              example: 1 
+            activo: 
+              type: boolean
+              description: Parámetro que índica si el servicio adicional se encuentra activo o no. 
+              example: false
+
+
+  responseServiciosPut: 
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+
+  requestServiciosDetallesBusquedasPost: 
+    type: object
+    required:
+      - usuario
+      - terminal
+      - cuenta
+    properties: 
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      cuenta:
+        type: object
+        required:
+          - sucursal
+          - numero
+        properties:
+          sucursal:
+            type: string
+            description: |-
+              Numero de la sucursal gestora a la cual está asignada la cuenta.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0355"
+          numero:
+            type: string
+            description: |-
+              Número de cuenta del cliente
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "0100219895"
+
+
+  requestServiciosBusquedasPost: 
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - numeroPagina 
+      - registrosPagina 
+    properties: 
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      numeroPagina:
+        type: integer
+        description:  |-
+          Número de pagina solicitado.
+        example: 1
+      registrosPagina:
+        type: integer
+        description:  |-
+          Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15.
+        example: 15
+
+
+  responseServiciosBusquedasPost: 
+     type: object
+     required:
+        - mensaje
+        - folio
+        - resultado
+     properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - cuentas 
+            - paginacion
+          properties:
+            cuentas:  
+              type: array
+              description: informacion de servicios adicionales
+              items:
+                type: object
+                description: informacion de servicios adicionales
+                required:
+                  - cuenta  
+                  - servicios
+                properties: 
+                  cuenta:
+                    type: object
+                    required:
+                      - sucursal
+                      - numero
+                    properties:
+                      sucursal:
+                        type: string
+                        description: |-
+                          Numero de la sucursal gestora a la cual está asignada la cuenta.
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "0355"
+                      numero:
+                        type: string
+                        description: |-
+                          Número de cuenta del cliente
+                          `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                        example: "0100219895"
+                  servicios:  
+                    type: array
+                    description: informacion de servicios adicionales
+                    items: 
+                      type: object
+                      description: informacion de servicios adicionales
+                      required:
+                        - id  
+                        - activo
+                      properties: 
+                        id:
+                          type: integer
+                          description: |-
+                            Identificador del servicio adicional.
+                            1.- Pago Planilla
+                            2.- Pago Proveedor
+                            3.- Transferencia LBTR
+                          example: 1 
+                        activo: 
+                          type: boolean
+                          description: Parámetro que índica si el servicio adicional se encuentra activo o no. 
+                          example: false            
+            paginacion: 
+              type: object
+              required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+              properties:
+                totalPaginas:
+                  type: integer
+                  description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                  example: 200
+                totalRegistrosPorPagina:
+                  type: integer
+                  description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                  example: 15
+                totalRegistros:
+                  type: integer
+                  description: Universo total de información de registros
+                  example: 3000
+                pagina:
+                  type: integer
+                  description: Número de pagina solicitada
+                  example: 1
+
+  
+  responseServiciosDetallesBusquedasPost: 
+     type: object
+     required:
+        - mensaje
+        - folio
+        - resultado
+     properties:
+        mensaje:
+          type: string
+          description: |-
+            Mensaje sobre el estado de la petición
+          example: "Operación exitosa"
+        folio:
+          type: string
+          description: "Folio identificador de la petición"
+          example: "202406232439576fd108c10Z05NOG"
+        resultado:
+          type: object
+          required:
+            - servicios 
+          properties: 
+            servicios:  
+              type: array
+              description: informacion de servicios adicionales
+              items: 
+                type: object
+                description: informacion de servicios adicionales
+                required:
+                  - id  
+                  - activo
+                properties: 
+                  id:
+                    type: integer
+                    description: |-
+                      Identificador del servicio adicional.
+                      1.- Pago Planilla
+                      2.- Pago Proveedor
+                      3.- Transferencia LBTR
+                    example: 1 
+                  activo: 
+                    type: boolean
+                    description: Parámetro que índica si el servicio adicional se encuentra activo o no. 
+                    example: false
+   
+   
+  error400: 
+    type: object     
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.400001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "Parametros incorrectos."
+
+
+  error401: 
+    type: object 
+    properties: 
+      codigo: 
+        type: string 
+        description: Entrada incorrecta. 
+        example: "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error. 
+        example: "No estas autorizado, favor de validar" 
+      folio: 
+        type: string 
+        description: Número de folio de la operación. 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error. 
+        example: "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.401001" 
+      detalles: 
+        type: array 
+        description: Lista de detalles de errores. 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+
+
+  error404: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.404001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Información no encontrada, favor de validar." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.404001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "No se obtuvo información relacionada a la consulta."
+
+
+  error500: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Ocurrio algo inesperado."
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Servicios-Adicionales.500001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "Error interno del servidor."
+
+  
+
+  summary:
+    type: object
+    properties: 
+      api-name:
+        type: string 
+        description: API Gestión Directivos, este se encarga de gestionar los integrantes del Comite Ejecutivo (junta directiva) del cliente moral.
+        example: "API Gestión Directivos"
+      servicios-adicionales-post: 
+        type: object
+        properties: 
+          displayName: 
+            type: string
+            description: Recurso que realiza la alta de servicios adicionales para una cuenta de cliente empresarial. 
+            example: "Recurso que realiza la alta de servicios adicionales para una cuenta de cliente empresarial."
+      servicios-adicionales-put:
+        type: object
+        properties: 
+          displayName: 
+            type: string
+            description: Recurso que realiza la actualización de servicios adicionales para una cuenta de cliente empresarial. 
+            example: "Recurso que realiza la actualización de servicios adicionales para una cuenta de cliente empresarial."
+      servicios-adicionales-busquedas-post: 
+        type: object
+        properties: 
+          displayName: 
+            type: string
+            description: Recurso que realiza la búsqueda de todos los servicios adicionales asociados a las cuentas de un cliente. 
+            example: "Recurso que realiza la búsqueda de todos los servicios adicionales asociados a las cuentas de un cliente."
+      servicios-adicionales-detalles-busquedas-post: 
+        type: object
+        properties: 
+          displayName: 
+            type: string
+            description: Recurso que realiza la búsqueda de los servicios adicionales configurados para una cuenta específica 
+            example: "Recurso que realiza la búsqueda de los servicios adicionales configurados para una cuenta específica"

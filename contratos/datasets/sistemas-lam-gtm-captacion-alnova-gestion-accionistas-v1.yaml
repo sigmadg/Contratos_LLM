@@ -1,0 +1,1564 @@
+swagger: "2.0"
+
+info:
+  version: "1.0"
+  title: API Gestion Accionistas
+  description: |-
+    API Gestión Accionistas diseñada para administrar la información de los accionistas. Los usuarios pueden agregar nuevos accionistas, consultar la información de accionistas específicos, actualizar detalles de accionistas existentes y buscar accionistas con criterios específicos.
+host: dev-api.bancoazteca.com.mx:8080
+basePath: /sistemas-lam/gtm/captacion/alnova/gestion-accionistas/v1
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions:
+  Bearer:
+    description: |-
+      Para acceder a la API se debe pasar un token válido en todas las
+      consultas. La siguiente sintaxis se debe utilizar en el encabezado
+      'Authorization' :
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaNGs
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - Bearer: []
+paths:
+  /personas-fisicas/accionistas:
+    post:
+      description: |-
+        Recurso que permite agregar nuevos accionistas de tipo personas físicas al sistema.
+      summary: Recurso que permite agregar nuevos accionistas de tipo personas físicas al sistema.
+      tags:
+        - Personas Fisicas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la alta de un accionista.
+          schema:
+            $ref: "#/definitions/requestPersonasFisicasAccionistasPost"
+      responses:
+        201:
+          description: Elemento Creado.
+          schema:
+            $ref: "#/definitions/responsePersonasFisicasAccionistasPost"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+    put:
+      description: |-
+        Recurso que permite actualizar la información de un accionista existente de tipo persona física.
+      summary: Recurso que permite actualizar la información de un accionista existente de tipo persona física.
+      tags:
+        - Personas Fisicas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para actualizar un accionista.
+          schema:
+            $ref: "#/definitions/requestPersonasFisicasAccionistasPut"
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responsePersonasFisicasAccionistasPut"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+     
+  /personas-fisicas/accionistas/busquedas:
+    post:
+      description: |-
+        Recurso que permite la busqueda de accionistas de tipo personas fisicas en el sistema. Devuelve una lista de accionistas que coinciden con los parámetros de búsqueda proporcionados.
+      summary: Recurso que permite la busqueda de accionistas de tipo personas fisicas en el sistema.
+      tags:
+        - Personas Fisicas
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para consultar accionistas.
+          schema:
+            $ref: "#/definitions/requestPersonasFisicasAccionistasBusquedasPost"
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responsePersonasFisicasAccionistasBusquedasPost"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "accionistas": [
+                    {
+                      "porcentajeAcciones": "10",
+                      "activo": true,
+                      "clienteUnico": {
+                        "idPais": "2",
+                        "idCanal": "1",
+                        "idSucursal": "355",
+                        "folio": "45356"
+                      }
+                    }
+                  ],
+                  "paginacion": {
+                    "totalPaginas": 200,
+                    "totalRegistrosPorPagina": 15,
+                    "totalRegistros": 3000,
+                    "pagina": 1
+                  }
+                }
+              }
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        404:
+          description: Recurso no encontrado.
+          schema:
+            $ref: "#/definitions/error404"
+          examples:
+            application/json: |-
+              {
+                "codigo": "404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+
+  /personas-morales/accionistas:
+    post:
+      description: |-
+        Recurso que permite agregar nuevos accionistas de tipo personas morales (empresas) al sistema.
+      summary: Recurso que permite agregar nuevos accionistas de tipo personas morales (empresas) al sistema.
+      tags:
+        - Personas Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para la alta de un accionista de tipo persona moral.
+          schema:
+            $ref: "#/definitions/requestPersonasMoralesAccionistasPost"
+      responses:
+        201:
+          description: Elemento Creado. 
+          schema:
+            $ref: "#/definitions/responsePersonasMoralesAccionistasPost"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+    put:
+      description: |-
+        Recurso que permite actualizar la información de un accionista existente de tipo persona moral.
+      summary: Recurso que permite actualizar la información de un accionista existente de tipo persona moral.
+      tags:
+        - Personas Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para actualizar un accionista de tipo persona moral.
+          schema:
+            $ref: "#/definitions/requestPersonasMoralesAccionistasPut"
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responsePersonasMoralesAccionistasPut"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG"
+              }
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+    
+  /personas-morales/accionistas/busquedas:
+    post:
+      description: |-
+        Recurso que permite la busqueda de accionistas de tipo persona moral en el sistema. Devuelve una lista de accionistas que coinciden con los parámetros de búsqueda proporcionados.
+      summary: Recurso que permite la busqueda de accionistas de tipo persona moral en el sistema.
+      tags:
+        - Personas Morales
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: header
+          name: x-id-acceso
+          description: |-
+            Identificador de acceso a consultar
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: string
+          default: 202406232439576fd108c10Z05NOG
+        - in: header
+          name: x-id-plataforma
+          description: |-
+            Identificador de la plataforma desde la cual se origina la solicitud
+            33: Banca Empresarial Azteca
+            `Importante:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 33
+        - in: header
+          name: x-id-sucursal
+          description: |-
+            Identificador de la sucursal.
+            `IMPORTANTE:` El valor presentado en la propiedad "Default value" es solo un ejemplo.
+          required: true
+          type: integer
+          default: 194
+        - in: body
+          name: body
+          required: true
+          description: |-
+            Información de entrada para consultar los accionistas de un cliente empresarial.
+          schema:
+            $ref: "#/definitions/requestPersonasMoralesAccionistasBusquedasPost"
+
+      responses:
+        200:
+          description: Ok.
+          schema:
+            $ref: "#/definitions/responsePersonasMoralesAccionistasBusquedasPost"
+          examples:
+            application/json: |-
+              {
+                "mensaje": "Operación exitosa",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "resultado": {
+                  "accionistas": [
+                    {
+                      "idPaisConstitucion": 2,
+                      "idPaisNacionalidad": 2,
+                      "numeroFiscal": "03550100218885",
+                      "razonSocial": "Cooperativa GT de S",
+                      "nombreComercial": "CoopeGT",
+                      "porcentajeAcciones": "10",
+                      "proveedorEstado": false,
+                      "activo": true
+                    }
+                  ],
+                  "paginacion": {
+                    "totalPaginas": 200,
+                    "totalRegistrosPorPagina": 15,
+                    "totalRegistros": 3000,
+                    "pagina": 1
+                  }
+                }
+              }
+
+        400:
+          description: Solicitud incorrecta.
+          schema:
+            $ref: "#/definitions/error400"
+          examples:
+            application/json: |-
+              {
+                "codigo": "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "mensaje": "El servidor no pudo interpretar la solicitud dada una sintaxis inválida.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001",
+                "detalles": [
+                  "Parametros incorrectos."
+                ]
+              }
+        401:
+          description: Sin Autorización.
+          schema:
+            $ref: "#/definitions/error401"
+          examples:
+            application/json: |-
+              {
+                "codigo": "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "mensaje": "No estas autorizado, favor de validar",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001",
+                "detalles": [
+                  "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+                ]
+              }
+        404:
+          description: Recurso no encontrado.
+          schema:
+            $ref: "#/definitions/error404"
+          examples:
+            application/json: |-
+              {
+                "codigo": "404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001",
+                "mensaje": "Información no encontrada, favor de validar.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001",
+                "detalles": [
+                  "No se obtuvo información relacionada a la consulta."
+                ]
+              }
+        500:
+          description: Error interno de servidor.
+          schema:
+            $ref: "#/definitions/error500"
+          examples:
+            application/json: |-
+              {
+                "codigo": "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "mensaje": "Ocurrio algo inesperado.",
+                "folio": "202406232439576fd108c10Z05NOG",
+                "info": "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001",
+                "detalles": [
+                  "Error interno del servidor."
+                ]
+              }
+      security:
+        - Bearer: []
+        
+
+definitions:
+  requestPersonasFisicasAccionistasPost:
+    type: object
+    required:
+    - usuario
+    - terminal
+    - clienteEmpresarial
+    - clienteUnico
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteUnico:
+        required:
+        - idPais
+        - idCanal
+        - idSucursal
+        - folio
+        type: object
+        properties:
+          idPais:
+            type: string
+            description: |-
+              Número de país según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "2"
+          idCanal:
+            type: string
+            description: |-
+              Número de canal según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "1"
+          idSucursal:
+            type: string
+            description: |-
+              Número de sucursal según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "355"
+          folio:
+            type: string
+            description: |-
+              Folio asignado de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "45356"
+      clienteEmpresarial:
+        type: object
+        required:
+          - clienteAlnova
+          - porcentajeAcciones
+        properties:      
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+          porcentajeAcciones:
+            type: string
+            description: |-
+              Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+            example: "10"
+
+  responsePersonasFisicasAccionistasPost:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestPersonasFisicasAccionistasPut:
+    type: object
+    required:
+      - usuario
+      - terminal
+      - clienteUnico
+      - clienteEmpresarial
+      - activo
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      activo: 
+        type: boolean
+        description: Parámetro que índica si el accionista se encuentra activo.
+        example: true   
+      clienteUnico:
+        required:
+        - idPais
+        - idCanal
+        - idSucursal
+        - folio
+        type: object
+        properties:
+          idPais:
+            type: string
+            description: |-
+              Número de país según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "2"
+          idCanal:
+            type: string
+            description: |-
+              Número de canal según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "1"
+          idSucursal:
+            type: string
+            description: |-
+              Número de sucursal según catálogo de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "355"
+          folio:
+            type: string
+            description: |-
+              Folio asignado de cliente único.
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "45356"   
+      clienteEmpresarial:
+        type: object
+        required:
+          - clienteAlnova
+          - porcentajeAcciones
+        properties:      
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+          porcentajeAcciones:
+            type: string
+            description: |-
+              Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+            example: "10"
+
+  responsePersonasFisicasAccionistasPut:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestPersonasFisicasAccionistasBusquedasPost:
+    type: object
+    description: Objeto filtro para consultar los accionistas de un cliente empresarial.
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - numeroPagina
+      - registrosPagina
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      numeroPagina:
+        type: integer
+        description: Número de pagina solicitado
+        example: 1
+      registrosPagina:
+        type: integer
+        description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+        example: 15 
+
+  responsePersonasFisicasAccionistasBusquedasPost:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:  
+        type: object
+        required:
+          - accionistas
+          - paginacion
+        properties: 
+          accionistas:
+            type: array
+            description: Lista de los diferentes accionistas asociados al cliente.          
+            items:
+              type: object
+              required:
+                - clienteUnico
+                - activo
+                - porcentajeAcciones
+              properties: 
+                porcentajeAcciones:
+                  type: string
+                  description: |-
+                    Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+                  example: "10"   
+                activo: 
+                  type: boolean
+                  description: Parámetro que índica si el accionista se encuentra activo.
+                  example: true     
+                clienteUnico:
+                  required:
+                  - idPais
+                  - idCanal
+                  - idSucursal
+                  - folio
+                  type: object
+                  properties:
+                    idPais:
+                      type: string
+                      description: |-
+                        Número de país según catálogo de cliente único.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "2"
+                    idCanal:
+                      type: string
+                      description: |-
+                        Número de canal según catálogo de cliente único.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "1"
+                    idSucursal:
+                      type: string
+                      description: |-
+                        Número de sucursal según catálogo de cliente único.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "355"
+                    folio:
+                      type: string
+                      description: |-
+                        Folio asignado de cliente único.
+                        `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                      example: "45356"   
+          paginacion:
+            type: object
+            required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+            properties:
+              totalPaginas:
+                type: integer
+                description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                example: 200
+              totalRegistrosPorPagina:
+                type: integer
+                description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                example: 15
+              totalRegistros:
+                type: integer
+                description: Universo total de información de registros
+                example: 3000
+              pagina:
+                type: integer
+                description: Número de pagina solicitada
+                example: 1
+
+  requestPersonasMoralesAccionistasPost:
+    type: object
+    required:
+      - idPaisConstitucion
+      - idPaisNacionalidad
+      - usuario
+      - terminal
+      - numeroFiscalAccionista
+      - razonSocial
+      - nombreComercial
+      - proveedorEstado
+      - clienteEmpresarial
+    properties:
+      idPaisConstitucion:
+        type: integer
+        description: |-
+          Identificador del país donde la empresa fue constituida.
+        example: 2
+      idPaisNacionalidad:
+        type: integer
+        description: |-
+          Identificador del país de nacionalidad de la empresa.
+        example: 2
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      numeroFiscalAccionista:
+        type: string
+        description: |-
+          Numero de Identificacion Tributaria (NIT) del Accionista.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03550100218885"
+      razonSocial:
+        type: string
+        description: |-
+          Valor que corresponde al nombre o razon social del cliente.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Sabritas S de RL de CV"
+      nombreComercial:
+        type: string
+        description: |-
+          Nombre comercial por lo regular nombre corto de la empresa.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: Sabritas
+      proveedorEstado:
+        type: boolean
+        description: Campo que indica si el cliente es un proveedor es decir si es una persona que le vende artículos o servicios al estado
+        example: false
+      clienteEmpresarial:
+        type: object
+        required:
+          - clienteAlnova
+          - porcentajeAcciones
+        properties:      
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+          porcentajeAcciones:
+            type: string
+            description: |-
+              Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+            example: "10"
+
+  responsePersonasMoralesAccionistasPost:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestPersonasMoralesAccionistasPut:
+    type: object
+    required:
+      - idPaisConstitucion
+      - idPaisNacionalidad
+      - usuario
+      - terminal
+      - numeroFiscalAccionista
+      - razonSocial
+      - nombreComercial
+      - proveedorEstado
+      - clienteEmpresarial
+      - activo
+    properties:
+      idPaisConstitucion:
+        type: integer
+        description: |-
+          Identificador del país donde la empresa fue constituida.
+        example: 2
+      idPaisNacionalidad:
+        type: integer
+        description: |-
+          Identificador del país de nacionalidad de la empresa.
+        example: 2
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      numeroFiscalAccionista:
+        type: string
+        description: |-
+          Numero de Identificacion Tributaria (NIT) del Accionista Moral.
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03550100218885"
+      razonSocial:
+        type: string
+        description: |-
+          Valor que corresponde al nombre o razon social del cliente.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "Sabritas S de RL de CV"
+      nombreComercial:
+        type: string
+        description: |-
+          Nombre comercial por lo regular nombre corto de la empresa.
+          `Importante: Cifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: Sabritas
+      proveedorEstado:
+        type: boolean
+        description: Campo que indica si el cliente es un proveedor es decir si es una persona que le vende artículos o servicios al estado.
+        example: false
+      activo: 
+        type: boolean
+        description: Parámetro que índica si el accionista se encuentra activo.
+        example: true   
+      clienteEmpresarial:
+        type: object
+        required:
+          - clienteAlnova
+          - porcentajeAcciones
+        properties:      
+          clienteAlnova:    
+            type: string
+            description: |-
+              Identificador alnova asignado al cliente moral (8 digitos).
+              `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+            example: "03478782"
+          porcentajeAcciones:
+            type: string
+            description: |-
+              Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+            example: "10"
+
+  responsePersonasMoralesAccionistasPut:
+    type: object
+    required:
+      - mensaje
+      - folio
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+
+  requestPersonasMoralesAccionistasBusquedasPost:
+    type: object
+    description: Objeto filtro para consultar los accionistas de un cliente empresarial.
+    required:
+      - usuario
+      - terminal
+      - clienteAlnova
+      - numeroPagina
+      - registrosPagina
+    properties:
+      usuario:
+        type: string
+        description: |-
+          Usuario asignado para poder transaccionar en alnova
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "B111111"
+      terminal:
+        type: string
+        description: |-
+          Forma parte de un conjunto de credenciales que sirven para poder transaccionar en alnova
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "7R60"
+      clienteAlnova:    
+        type: string
+        description: |-
+          Identificador alnova asignado al cliente moral (8 digitos).
+          `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+        example: "03478782"
+      numeroPagina:
+        type: integer
+        description: Número de pagina solicitado
+        example: 1
+      registrosPagina:
+        type: integer
+        description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+        example: 15 
+
+  responsePersonasMoralesAccionistasBusquedasPost:
+    type: object
+    required:
+      - mensaje
+      - folio
+      - resultado
+    properties:
+      mensaje:
+        type: string
+        description: |-
+          Mensaje sobre el estado de la petición
+        example: "Operación exitosa"
+      folio:
+        type: string
+        description: "Folio identificador de la petición"
+        example: "202406232439576fd108c10Z05NOG"
+      resultado:
+        type: object
+        required:
+          - accionistas
+          - paginacion
+        description: Lista de accionistas registrados
+        properties:
+          accionistas:
+            type: array
+            description: Arreglo que contiene una lista con accionistas registrados.
+            items:
+              type: object
+              required:
+              - porcentajeAcciones
+              - idPaisConstitucion
+              - idPaisNacionalidad
+              - numeroFiscal
+              - razonSocial
+              - nombreComercial
+              - estatus
+              - proveedorEstado
+              - activo
+              properties:                 
+                idPaisConstitucion:
+                  type: integer
+                  description: |-
+                    Identificador del país donde la empresa fue constituida.
+                  example: 2
+                idPaisNacionalidad:
+                  type: integer
+                  description: |-
+                    Identificador del país de nacionalidad de la empresa.
+                  example: 2
+                numeroFiscal:
+                  type: string
+                  description: |-
+                    Numero de Identificacion Tributaria (NIT).
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "03550100218885"
+                razonSocial:
+                  type: string
+                  description: |-
+                    Valor que corresponde al nombre o razon social del cliente.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: "Cooperativa GT de S"
+                nombreComercial:
+                  type: string
+                  description: |-
+                    Nombre comercial por lo regular nombre corto de la empresa.
+                    `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+                  example: CoopeGT
+                porcentajeAcciones:
+                  type: string
+                  description: |-
+                    Parámetro que indica el porcentaje de acciones que un accionista posee en una empresa. El valor debe ser un número entero que representa el porcentaje, sin decimales.
+                  example: "10"
+                proveedorEstado:
+                  type: boolean
+                  description: Campo que indica si el cliente es un proveedor es decir si es una persona que le vende artículos o servicios al estado
+                  example: false    
+                activo: 
+                  type: boolean
+                  description: Parámetro que índica si el accionista se encuentra activo.
+                  example: true    
+          paginacion: 
+            type: object
+            required:
+              - totalPaginas
+              - totalRegistrosPorPagina
+              - totalRegistros
+              - pagina
+            properties:
+              totalPaginas:
+                type: integer
+                description: Total de páginas respecto al universo de informacion y total de registros por paginas solicitados
+                example: 200
+              totalRegistrosPorPagina:
+                type: integer
+                description: Total de registros solicitados por pagina, existe un rango maximo de registros por pagina el cual es de 15
+                example: 15
+              totalRegistros:
+                type: integer
+                description: Universo total de información de registros
+                example: 3000
+              pagina:
+                type: integer
+                description: Número de pagina solicitada
+                example: 1 
+
+
+
+  error400: 
+    type: object     
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "El servidor no pudo interpretar la solicitud dada una sintaxis inválida." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#400.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.400001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "Parametros incorrectos."
+
+
+  error401: 
+    type: object 
+    properties: 
+      codigo: 
+        type: string 
+        description: Entrada incorrecta. 
+        example: "401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error. 
+        example: "No estas autorizado, favor de validar" 
+      folio: 
+        type: string 
+        description: Número de folio de la operación. 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error. 
+        example: "https://baz-developer.bancoazteca.com.mx/info#401.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.401001" 
+      detalles: 
+        type: array 
+        description: Lista de detalles de errores. 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "El x-id-acceso está expirado o no es válido, favor de solicitar uno nuevo"
+
+
+  error404: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Información no encontrada, favor de validar." 
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#404.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.404001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "No se obtuvo información relacionada a la consulta."
+
+
+  error500: 
+    type: object 
+    required: 
+      - codigo 
+      - mensaje 
+      - folio 
+      - info 
+      - detalles 
+    properties: 
+      codigo: 
+        type: string 
+        description: Código del error 
+        example: "500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001" 
+      mensaje: 
+        type: string 
+        description: Descripción del error 
+        example: "Ocurrio algo inesperado."
+      folio:  
+        type: string 
+        description: Número de folio de la operación 
+        example: "202406232439576fd108c10Z05NOG" 
+      info: 
+        type: string 
+        description: Rutas de ayuda para atender el error 
+        example: "https://baz-developer.bancoazteca.com.mx/info#500.Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas.500001" 
+      detalles: 
+        type: array 
+        description: Lista de errores 
+        items: 
+          type: string 
+          description: Lista de detalles de errores. 
+          example: "Error interno del servidor."
+
+
+  summary:
+    type: object
+    properties:
+      api-name:
+        type: string
+        description: API para Gestion de Accionistas.
+        example: "Sistemas-Lam-Gtm-Captacion-Alnova-Gestion-Accionistas-v1"
+      personas-fisicas-accionistas-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Recurso que permite dar de alta un nuevo accionista de tipo persona física en el sistema onboarding.
+            example: "Persona Física Accionista Alta"
+      personas-fisicas-accionistas-put:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Recurso que permite actualizar la información de un  accionista de tipo persona física existente.
+            example: "Persona Física Accionista Actualización"
+      personas-fisicas-accionistas-delete: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que permite eliminar un accionista de tipo persona física del sistema onboarding.
+            example: "Persona Física Accionista Eliminación"
+      personas-fisicas-accionistas-busquedas-post:
+        type: object
+        properties:
+          displayName:
+            type: string
+            description: Recurso que permite la busqueda de accionistas de tipo persona física en el sistema onboarding.
+            example: "Búsqueda del accionista de tipo persona física del sistema onboarding."
+      personas-fisicas-accionistas-cliente-unico-busquedas: 
+        type: object
+        properties:
+          displayName:  
+            type: string
+            description: Recurso que permite la búsqueda de accionistas de tipo persona física en el sistema onboarding. 
+            example: "Búsqueda del accionista físico a tráves del cliente único en el sistema"
+      personas-morales-accionistas-post: 
+        type: object
+        properties: 
+          displayName:  
+            type: string
+            description: Recurso que permite agregar nuevos accionistas de tipo persona moral al sistema onboarding. 
+            example: "Alta de accionias de tipo persona moral"
+      personas-morales-accionistas-put: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que permite actualizar la información de un accionista de tipo persona moral. 
+            example: "Actualización de información específica de un accionista moral."
+      personas-morales-accionistas-delete: 
+        type: object
+        properties: 
+          displayName:  
+            type: string
+            description: Recurso que permite la eliminación de un accionista moral del cliente empresarial en el sistema onboarding.
+            example: "Eliminación de un accionista moral del cliente empresarial."
+      personas-morales-accionistas-busquedas: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que permite la búsqueda de accionistas de tipo persona moral en el sistema onboarding. 
+            example: "Búsqueda de accionistas de tipo persona moral en el sistema onboarding."
+      personas-morales-accionistas-numero-fiscal-busquedas: 
+        type: object
+        properties: 
+          displayName:
+            type: string
+            description: Recurso que permite la búsqueda de accioniastas morales atráves del número fiscal en el sistema onboarding.
+            example: "Búsqueda de accionistas morales por número fiscal en el sistema onboarding."
